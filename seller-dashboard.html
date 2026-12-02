@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard | VENDORA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #172033;
+    }
+    header {
+      background: #10182d;
+      color: white;
+      padding: 22px 7%;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 850px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #17203312;
+      margin-bottom: 22px;
+    }
+    h1 { margin-top: 0; }
+    label {
+      display: block;
+      margin: 20px 0 8px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input, select {
+      border: 1px solid #ccd2df;
+    }
+    button {
+      border: 0;
+      background: #5541b8;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    button:hover { background: #403092; }
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 25px;
+    }
+    .result {
+      background: #f4f3fc;
+      padding: 18px;
+      border-radius: 10px;
+    }
+    .result span {
+      display: block;
+      color: #667085;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+    .result strong { font-size: 21px; }
+    .net { color: #16834a; }
+    .notice {
+      color: #667085;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    #message { margin-top: 15px; color: #b42318; }
+    footer {
+      text-align: center;
+      color: #667085;
+      padding: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<header>VENDORA</header>
+
+<main>
+  <section class="card">
+    <h1>Seller Commission Calculator</h1>
+    <p>Calculate your platform commission and estimated earnings before listing your product.</p>
+
+    <label for="price">Product selling price</label>
+    <input id="price" type="number" min="1" step="1"
+      placeholder="Enter your product price">
+
+    <label for="currency">Currency</label>
+    <select id="currency">
+      <option value="XAF">XAF — Central African CFA Franc</option>
+    </select>
+
+    <button id="calculate">Calculate my earnings</button>
+
+    <p id="message" role="status"></p>
+
+    <div class="results" id="results" hidden>
+      <div class="result">
+        <span>Product price</span>
+        <strong id="salePrice">—</strong>
+      </div>
+      <div class="result">
+        <span>VENDORA commission rate</span>
+        <strong id="rate">—</strong>
+      </div>
+      <div class="result">
+        <span>Platform commission</span>
+        <strong id="commission">—</strong>
+      </div>
+      <div class="result">
+        <span>Your estimated earnings</span>
+        <strong class="net" id="net">—</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>How it works</h3>
+    <p>The commission rate decreases as the product price increases.</p>
+    <p class="notice">
+      This is a commission preview. Seller registration,
+      product publishing, payments and payouts are not yet enabled.
+      Payment provider fees, if applicable, are separate.
+    </p>
+  </section>
+</main>
+
+<footer>© 2026 VENDORA. All rights reserved.</footer>
+
+<script>
+  const priceInput = document.getElementById("price");
+  const currencyInput = document.getElementById("currency");
+  const calculateButton = document.getElementById("calculate");
+  const message = document.getElementById("message");
+  const results = document.getElementById("results");
+
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "XAF",
+    maximumFractionDigits: 2
+  });
+
+  calculateButton.addEventListener("click", async () => {
+    const price = Number(priceInput.value);
+    const currency = currencyInput.value;
+
+    results.hidden = true;
+    message.textContent = "";
+
+    if (!Number.isFinite(price) || price <= 0) {
+      message.textContent = "Please enter a valid product price.";
+      return;
+    }
+
+    calculateButton.disabled = true;
+    calculateButton.textContent = "Calculating...";
+
+    try {
+      const response = await fetch("/api/commission", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ price, currency })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Calculation failed.");
+      }
+
+      document.getElementById("salePrice").textContent =
+        formatter.format(data.price);
+
+      document.getElementById("rate").textContent =
+        data.commissionRate.toFixed(4) + "%";
+
+      document.getElementById("commission").textContent =
+        formatter.format(data.commission);
+
+      document.getElementById("net").textContent =
+        formatter.format(data.sellerNet);
+
+      results.hidden = false;
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      calculateButton.disabled = false;
+      calculateButton.textContent = "Calculate my earnings";
+    }
+  });
+</script>
+
+</body>
+</html>
