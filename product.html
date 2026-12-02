@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover digital products on VENDORA.">
+  <title>Product Details — VENDORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #080b16;
+      color: #f4f5ff;
+      font-family: 'DM Sans', sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: auto; }
+    header {
+      border-bottom: 1px solid #20243a;
+      padding: 20px 0;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .logo span { color: #9b7cff; }
+    .back { color: #b9b9d1; font-size: 14px; }
+    .back:hover { color: white; }
+    .product {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
+      padding: 65px 0;
+      align-items: start;
+    }
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #14182a;
+      border: 1px solid #292d46;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-main img { width: 100%; height: 100%; object-fit: contain; }
+    .gallery-main .placeholder { color: #777c9c; font-size: 14px; }
+    .thumbnails { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+    .thumbnail {
+      width: 76px; height: 76px; border-radius: 12px;
+      border: 1px solid #343952; background: #14182a;
+      object-fit: cover; cursor: pointer;
+    }
+    .details { padding-top: 8px; }
+    .eyebrow {
+      color: #a78bfa; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 2px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12; margin: 16px 0;
+    }
+    .short { color: #b7bad0; line-height: 1.8; font-size: 16px; }
+    .price-area {
+      display: flex; align-items: center; gap: 14px;
+      margin: 27px 0; flex-wrap: wrap;
+    }
+    .price { font-size: 31px; font-weight: 700; }
+    .old-price { color: #8589a3; text-decoration: line-through; }
+    .description {
+      color: #c5c7da; line-height: 1.9; white-space: pre-wrap;
+      border-top: 1px solid #292d46; padding-top: 22px;
+      margin-top: 24px;
+    }
+    .buy {
+      display: block; width: 100%; border: 0; border-radius: 13px;
+      padding: 17px; margin-top: 28px; color: white;
+      background: linear-gradient(100deg, #7657ed, #a15cf5);
+      font-size: 16px; font-weight: 700; cursor: not-allowed;
+      opacity: .75;
+    }
+    .buy-note { color: #9296b1; font-size: 12px; text-align: center; margin-top: 12px; }
+    .status {
+      margin-top: 50px; padding: 20px; border-radius: 14px;
+      background: #111629; border: 1px solid #292d46;
+      color: #b8bbd0; text-align: center;
+    }
+    footer {
+      border-top: 1px solid #20243a; padding: 25px 0;
+      color: #8589a3; text-align: center; font-size: 13px;
+    }
+    @media(max-width: 760px) {
+      .product { grid-template-columns: 1fr; gap: 28px; padding: 35px 0; }
+      .details { padding-top: 0; }
+      h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">VENDORA<span>.</span></a>
+      <a class="back" href="index.html" id="backLink">← Back to store</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="loading" class="status">Loading product...</div>
+
+    <section class="product" id="productSection" hidden>
+      <div>
+        <div class="gallery-main" id="mainImage">
+          <span class="placeholder">Product image</span>
+        </div>
+        <div class="thumbnails" id="thumbnails"></div>
+      </div>
+
+      <div class="details">
+        <div class="eyebrow">VENDORA DIGITAL STORE</div>
+        <h1 id="productTitle"></h1>
+        <p class="short" id="shortDescription"></p>
+        <div class="price-area">
+          <span class="price" id="productPrice"></span>
+          <span class="old-price" id="oldPrice"></span>
+        </div>
+        <div class="description" id="productDescription"></div>
+        <button class="buy" id="buyButton" disabled>Buy Now — Coming Soon</button>
+        <p class="buy-note" id="buyNote">
+          Secure payment options will be available soon.
+        </p>
+      </div>
+    </section>
+
+    <div id="error" class="status" hidden></div>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> VENDORA. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://qpsjyrnhphutezejfoax.supabase.co";
+    const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLIC_KEY_HERE";
+
+    const translations = {
+      en: {
+        back: "← Back to store",
+        loading: "Loading product...",
+        missing: "Product not found or no longer available.",
+        error: "Unable to load this product. Please try again later.",
+        buy: "Buy Now — Coming Soon",
+        note: "Secure payment options will be available soon.",
+        image: "Product image"
+      },
+      fr: {
+        back: "← Retour à la boutique",
+        loading: "Chargement du produit...",
+        missing: "Produit introuvable ou non disponible.",
+        error: "Impossible de charger ce produit. Réessayez plus tard.",
+        buy: "Acheter — Bientôt disponible",
+        note: "Les moyens de paiement sécurisés seront bientôt disponibles.",
+        image: "Image du produit"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+    const lang = localStorage.getItem("vendora_language") === "fr" ? "fr" : "en";
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.getElementById("backLink").textContent = t.back;
+    document.getElementById("loading").textContent = t.loading;
+    document.getElementById("buyButton").textContent = t.buy;
+    document.getElementById("buyNote").textContent = t.note;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#039;"
+      })[char]);
+    }
+
+    function showError(message) {
+      document.getElementById("loading").hidden = true;
+      const error = document.getElementById("error");
+      error.textContent = message;
+      error.hidden = false;
+    }
+
+    function setMainImage(url, alt) {
+      const main = document.getElementById("mainImage");
+      main.replaceChildren();
+      if (!url) {
+        const placeholder = document.createElement("span");
+        placeholder.className = "placeholder";
+        placeholder.textContent = t.image;
+        main.appendChild(placeholder);
+        return;
+      }
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = alt;
+      img.referrerPolicy = "no-referrer";
+      main.appendChild(img);
+    }
+
+    async function loadProduct() {
+      if (!slug) {
+        showError(t.missing);
+        return;
+      }
+
+      if (!window.supabase || SUPABASE_ANON_KEY === "PASTE_YOUR_PUBLIC_KEY_HERE") {
+        showError(t.error);
+        return;
+      }
+
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const { data, error } = await client
+        .from("products")
+        .select("id,title,slug,short_description,description,image_url,gallery,regular_price,sale_price,currency,is_published")
+        .eq("slug", slug)
+        .eq("is_published", true)
+        .maybeSingle();
+
+      if (error) {
+        console.error("VENDORA product error:", error);
+        showError(t.error);
+        return;
+      }
+
+      if (!data) {
+        showError(t.missing);
+        return;
+      }
+
+      document.getElementById("loading").hidden = true;
+      document.getElementById("productSection").hidden = false;
+
+      document.title = `${data.title} — VENDORA`;
+      document.getElementById("productTitle").textContent = data.title || "";
+      document.getElementById("shortDescription").textContent = data.short_description || "";
+      document.getElementById("productDescription").textContent = data.description || "";
+
+      const currentPrice = data.sale_price ?? data.regular_price;
+      const currency = data.currency || "XAF";
+      document.getElementById("productPrice").textContent =
+        currentPrice !== null ? `${Number(currentPrice).toLocaleString()} ${currency}` : "";
+
+      const oldPrice = document.getElementById("oldPrice");
+      if (data.sale_price !== null && data.regular_price !== null &&
+          Number(data.sale_price) < Number(data.regular_price)) {
+        oldPrice.textContent = `${Number(data.regular_price).toLocaleString()} ${currency}`;
+      } else {
+        oldPrice.hidden = true;
+      }
+
+      const gallery = Array.isArray(data.gallery) ? data.gallery : [];
+      const images = [data.image_url, ...gallery]
+        .filter(url => typeof url === "string" && url.trim())
+        .slice(0, 12);
+
+      setMainImage(images[0], data.title || t.image);
+
+      const thumbnails = document.getElementById("thumbnails");
+      images.slice(1).forEach(url => {
+        const img = document.createElement("img");
+        img.className = "thumbnail";
+        img.src = url;
+        img.alt = data.title || t.image;
+        img.addEventListener("click", () => setMainImage(url, data.title || t.image));
+        thumbnails.appendChild(img);
+      });
+    }
+
+    loadProduct();
+  </script>
+</body>
+</html>
