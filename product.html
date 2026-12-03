@@ -1,151 +1,298 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover digital products on VENDORA.">
-  <title>Product Details — VENDORA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #080b16;
-      color: #f4f5ff;
-      font-family: 'DM Sans', sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, 92%); margin: auto; }
-    header {
-      border-bottom: 1px solid #20243a;
-      padding: 20px 0;
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; }
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: -1px;
-    }
-    .logo span { color: #9b7cff; }
-    .back { color: #b9b9d1; font-size: 14px; }
-    .back:hover { color: white; }
-    .product {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 55px;
-      padding: 65px 0;
-      align-items: start;
-    }
-    .gallery-main {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #14182a;
-      border: 1px solid #292d46;
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .gallery-main img { width: 100%; height: 100%; object-fit: contain; }
-    .gallery-main .placeholder { color: #777c9c; font-size: 14px; }
-    .thumbnails { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-    .thumbnail {
-      width: 76px; height: 76px; border-radius: 12px;
-      border: 1px solid #343952; background: #14182a;
-      object-fit: cover; cursor: pointer;
-    }
-    .details { padding-top: 8px; }
-    .eyebrow {
-      color: #a78bfa; font-size: 12px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 2px;
-    }
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.12; margin: 16px 0;
-    }
-    .short { color: #b7bad0; line-height: 1.8; font-size: 16px; }
-    .price-area {
-      display: flex; align-items: center; gap: 14px;
-      margin: 27px 0; flex-wrap: wrap;
-    }
-    .price { font-size: 31px; font-weight: 700; }
-    .old-price { color: #8589a3; text-decoration: line-through; }
-    .description {
-      color: #c5c7da; line-height: 1.9; white-space: pre-wrap;
-      border-top: 1px solid #292d46; padding-top: 22px;
-      margin-top: 24px;
-    }
-    .buy {
-      display: block; width: 100%; border: 0; border-radius: 13px;
-      padding: 17px; margin-top: 28px; color: white;
-      background: linear-gradient(100deg, #7657ed, #a15cf5);
-      font-size: 16px; font-weight: 700; cursor: not-allowed;
-      opacity: .75;
-    }
-    .buy-note { color: #9296b1; font-size: 12px; text-align: center; margin-top: 12px; }
-    .status {
-      margin-top: 50px; padding: 20px; border-radius: 14px;
-      background: #111629; border: 1px solid #292d46;
-      color: #b8bbd0; text-align: center;
-    }
-    footer {
-      border-top: 1px solid #20243a; padding: 25px 0;
-      color: #8589a3; text-align: center; font-size: 13px;
-    }
-    @media(max-width: 760px) {
-      .product { grid-template-columns: 1fr; gap: 28px; padding: 35px 0; }
-      .details { padding-top: 0; }
-      h1 { font-size: 34px; }
-    }
-  </style>
+  <title>Product — VENDORA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#2170E4',
+        'on-primary-container': '#FEFCFF',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'tertiary-container': '#964900',
+        'on-tertiary-container': '#FFEDE4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#2A3040',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#151B2B',
+        'inverse-primary': '#005AC2',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <a class="logo" href="index.html">VENDORA<span>.</span></a>
-      <a class="back" href="index.html" id="backLink">← Back to store</a>
-    </div>
-  </header>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-  <main class="container">
-    <div id="loading" class="status">Loading product...</div>
-
-    <section class="product" id="productSection" hidden>
-      <div>
-        <div class="gallery-main" id="mainImage">
-          <span class="placeholder">Product image</span>
+    <!-- Top Storefront Navigation (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hexagon</span>
+            </span>
+            <span class="font-headline text-headline-md tracking-tight text-on-surface">VENDORA</span>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="index.html#featured" data-i18n="nav_featured" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Featured</a>
+            <a href="index.html#categories" data-i18n="nav_categories" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Categories</a>
+            <a href="#" data-i18n="nav_software" class="font-label text-label-lg text-primary">Software</a>
+          </nav>
         </div>
-        <div class="thumbnails" id="thumbnails"></div>
-      </div>
 
-      <div class="details">
-        <div class="eyebrow">VENDORA DIGITAL STORE</div>
-        <h1 id="productTitle"></h1>
-        <p class="short" id="shortDescription"></p>
-        <div class="price-area">
-          <span class="price" id="productPrice"></span>
-          <span class="old-price" id="oldPrice"></span>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center p-1 rounded bg-surface-container border border-outline-variant/60" role="group" aria-label="Language selector">
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container">EN</button>
+            <button type="button" id="lang-fr" onclick="setLang(&#39;fr&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">FR</button>
+          </div>
+          <a href="admin/index.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+            <span data-i18n="nav_admin">Owner Console</span>
+          </a>
         </div>
-        <div class="description" id="productDescription"></div>
-        <button class="buy" id="buyButton" disabled>Buy Now — Coming Soon</button>
-        <p class="buy-note" id="buyNote">
-          Secure payment options will be available soon.
-        </p>
       </div>
-    </section>
+    </header>
 
-    <div id="error" class="status" hidden></div>
-  </main>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm font-label text-label-md text-on-surface-variant mb-gutter-lg">
+        <a href="index.html" class="hover:text-primary flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span data-i18n="back_store">Catalog</span>
+        </a>
+        <span aria-hidden="true">/</span>
+        <span id="product-category" data-i18n="product_category">Digital product</span>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-title" class="text-on-surface">Loading product…</span>
+      </nav>
 
-  <footer>
-    <div class="container">© <span id="year"></span> VENDORA. All rights reserved.</div>
-  </footer>
+      <!-- Two-Column Product Detail -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Image Gallery & Description -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container">
+            <div id="gallery-placeholder" class="w-full aspect-video flex flex-col items-center justify-center gap-3 text-on-surface-variant bg-surface-container-low">
+              <span class="material-symbols-outlined text-5xl" aria-hidden="true">inventory_2</span>
+              <span data-i18n="image_placeholder">Product preview</span>
+            </div>
+            <img id="gallery-main" src="" alt="" class="hidden w-full aspect-video object-cover">
+          </div>
+
+          <!-- Dynamic product image thumbnails -->
+          <div id="gallery-thumbnails" class="grid grid-cols-4 gap-gutter-sm"></div>
+
+          <!-- Product Description & Included Files -->
+          <section class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant/50 flex flex-col gap-gutter-md">
+            <h2 data-i18n="desc_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Overview &amp; Technical Specifications</h2>
+            <p id="product-description" data-i18n="desc_loading" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant leading-relaxed text-pretty">
+              Loading product details…
+            </p>
+          </section>
+        </div>
+
+        <!-- Right: Pricing & Instant Guest Checkout Panel -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+          <div class="p-gutter-lg rounded-xl bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-lg">
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                <span id="product-type" data-design-text-token="label-md" class="font-label text-label-md text-secondary">DIGITAL PRODUCT</span>
+                <span data-i18n="digital_delivery" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">Digital delivery</span>
+              </div>
+              <h1 id="product-title" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Loading product…</h1>
+            </div>
+
+            <!-- Pricing & License Selector -->
+            <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 flex items-center justify-between gap-gutter-md">
+              <div>
+                <p data-i18n="price_label" class="font-label text-label-md text-on-surface-variant">Product price</p>
+                <p data-i18n="price_sub" class="font-body text-body-sm text-outline">One-time payment</p>
+              </div>
+              <div class="text-right"><p id="product-sale-price" class="font-mono text-display-md text-primary tabular-nums">—</p><p id="product-regular-price" class="hidden font-mono text-body-sm text-outline line-through tabular-nums"></p></div>
+            </div>
+
+            <!-- Shareable Direct Product Link -->
+            <div class="p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0 flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0" aria-hidden="true">link</span>
+                <span id="share-url" class="font-mono text-mono-sm text-on-surface-variant truncate">—</span>
+              </div>
+              <button type="button" id="copy-link" class="px-gutter-sm py-1 rounded bg-surface-container-high border border-outline-variant text-primary font-label text-label-sm shrink-0 hover:border-primary transition-colors" data-i18n="copy_link">
+                Copy Link
+              </button>
+            </div>
+
+            <!-- Guest checkout: payment integration will be connected in the next phase -->
+            <div class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="email_label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Delivery email (no account required)</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none">mail</span>
+                  <input id="customer-email" type="email" autocomplete="email" placeholder="you@example.com" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                </div>
+                <span data-i18n="email_hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">No customer account is required.</span>
+              </label>
+
+              <button type="button" id="buy-button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md min-h-[48px] rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg opacity-60 cursor-not-allowed">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart_checkout</span>
+                <span data-i18n="buy_btn">Checkout coming soon</span>
+              </button>
+              <p id="product-message" role="status" aria-live="polite" class="hidden font-body text-body-sm text-on-surface-variant"></p>
+            </div>
+
+            <!-- Product metadata -->
+            <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant/40 font-body text-body-sm">
+              <div>
+                <dt data-i18n="meta_size" class="text-outline">File size</dt>
+                <dd id="product-size" class="font-mono text-mono-md text-on-surface tabular-nums">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_format" class="text-outline">File format</dt>
+                <dd id="product-format" class="font-mono text-mono-md text-on-surface">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_checkout" class="text-outline">Checkout mode</dt>
+                <dd data-i18n="meta_guest" class="text-on-surface">Guest (No Sign-Up)</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_seller" class="text-outline">Publisher</dt>
+                <dd class="text-on-surface">VENDORA Direct</dd>
+              </div>
+            </dl>
+          </div>
+              <div>
+                <dt data-i18n="meta_format" class="text-outline">Delivery Format</dt>
+                <dd class="font-mono text-mono-md text-on-surface">ZIP / RAR / MP4</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_checkout" class="text-outline">Checkout Mode</dt>
+                <dd data-i18n="meta_guest" class="text-on-surface">Guest (No Sign-Up)</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_seller" class="text-outline">Publisher</dt>
+                <dd class="text-on-surface">VENDORA Direct</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Storefront Footer (Shared Shell) -->
+    <footer class="border-t border-outline-variant/50 bg-surface-container-lowest mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-lg text-on-surface">VENDORA</span>
+          <p data-i18n="footer_note" class="font-body text-body-sm text-on-surface-variant">Single-owner digital marketplace. Instant guest checkout with encrypted delivery.</p>
+        </div>
+        <div class="flex items-center gap-gutter-lg font-label text-label-md text-on-surface-variant">
+          <a href="admin/index.html" data-i18n="nav_admin" class="hover:text-primary">Owner Console</a>
+          <span class="font-mono text-mono-sm text-outline">© 2026 VENDORA</span>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -154,139 +301,244 @@
 
     const translations = {
       en: {
-        back: "← Back to store",
-        loading: "Loading product...",
-        missing: "Product not found or no longer available.",
-        error: "Unable to load this product. Please try again later.",
-        buy: "Buy Now — Coming Soon",
-        note: "Secure payment options will be available soon.",
-        image: "Product image"
+        nav_featured: "Featured", nav_categories: "Categories", nav_software: "Digital products", nav_admin: "Owner Console",
+        back_store: "Catalog", product_category: "Digital product",
+        desc_title: "Overview & Product Details", desc_loading: "Loading product details…",
+        image_placeholder: "Product preview", digital_delivery: "Digital delivery",
+        price_label: "Product price", price_sub: "One-time payment",
+        email_label: "Delivery email (no account required)", email_hint: "No customer account is required.",
+        buy_btn: "Checkout coming soon", copy_link: "Copy Link", copied: "Copied!",
+        meta_size: "File size", meta_format: "File format", meta_checkout: "Checkout mode",
+        meta_guest: "Guest (No Sign-Up)", meta_seller: "Publisher",
+        footer_note: "Your destination for digital products. Simple shopping and secure digital delivery.",
+        loading: "Loading product…", missing_slug: "This product link is incomplete.",
+        not_found: "This product is unavailable or has not been published.",
+        load_error: "We couldn't load this product. Please refresh the page and try again.",
+        no_image: "No preview image available", currency: "XAF"
       },
       fr: {
-        back: "← Retour à la boutique",
-        loading: "Chargement du produit...",
-        missing: "Produit introuvable ou non disponible.",
-        error: "Impossible de charger ce produit. Réessayez plus tard.",
-        buy: "Acheter — Bientôt disponible",
-        note: "Les moyens de paiement sécurisés seront bientôt disponibles.",
-        image: "Image du produit"
+        nav_featured: "Sélection", nav_categories: "Catégories", nav_software: "Produits numériques", nav_admin: "Console propriétaire",
+        back_store: "Catalogue", product_category: "Produit numérique",
+        desc_title: "Présentation et détails du produit", desc_loading: "Chargement des détails du produit…",
+        image_placeholder: "Aperçu du produit", digital_delivery: "Livraison numérique",
+        price_label: "Prix du produit", price_sub: "Paiement unique",
+        email_label: "E-mail de livraison (sans compte)", email_hint: "Aucun compte client n'est nécessaire.",
+        buy_btn: "Paiement bientôt disponible", copy_link: "Copier le lien", copied: "Copié !",
+        meta_size: "Taille du fichier", meta_format: "Format du fichier", meta_checkout: "Mode d'achat",
+        meta_guest: "Invité (sans inscription)", meta_seller: "Éditeur",
+        footer_note: "Votre destination pour les produits numériques. Achat simple et livraison numérique sécurisée.",
+        loading: "Chargement du produit…", missing_slug: "Le lien de ce produit est incomplet.",
+        not_found: "Ce produit est indisponible ou n'a pas été publié.",
+        load_error: "Impossible de charger ce produit. Actualisez la page et réessayez.",
+        no_image: "Aucune image d'aperçu disponible", currency: "XAF"
       }
     };
 
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get("slug");
-    const lang = localStorage.getItem("vendora_language") === "fr" ? "fr" : "en";
-    const t = translations[lang];
+    let currentLang = "en";
+    let currentProduct = null;
 
-    document.documentElement.lang = lang;
-    document.getElementById("backLink").textContent = t.back;
-    document.getElementById("loading").textContent = t.loading;
-    document.getElementById("buyButton").textContent = t.buy;
-    document.getElementById("buyNote").textContent = t.note;
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;",
-        '"': "&quot;", "'": "&#039;"
-      })[char]);
+    function getLanguage() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("vendora_language") || localStorage.getItem("vendora_lang");
+      } catch (e) {}
+      return saved === "fr" || saved === "en"
+        ? saved
+        : ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
     }
 
-    function showError(message) {
-      document.getElementById("loading").hidden = true;
-      const error = document.getElementById("error");
-      error.textContent = message;
-      error.hidden = false;
+    function setLang(lang) {
+      currentLang = lang === "fr" ? "fr" : "en";
+      document.documentElement.lang = currentLang;
+      try {
+        localStorage.setItem("vendora_language", currentLang);
+        localStorage.setItem("vendora_lang", currentLang);
+      } catch (e) {}
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+      });
+
+      const activeClass = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container";
+      const inactiveClass = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+      document.getElementById("lang-en").className = currentLang === "en" ? activeClass : inactiveClass;
+      document.getElementById("lang-fr").className = currentLang === "fr" ? activeClass : inactiveClass;
+
+      if (currentProduct) renderProduct(currentProduct);
     }
 
-    function setMainImage(url, alt) {
-      const main = document.getElementById("mainImage");
-      main.replaceChildren();
-      if (!url) {
-        const placeholder = document.createElement("span");
-        placeholder.className = "placeholder";
-        placeholder.textContent = t.image;
-        main.appendChild(placeholder);
-        return;
+    function showMessage(message, isError = false) {
+      const el = document.getElementById("product-message");
+      el.textContent = message;
+      el.classList.remove("hidden");
+      el.classList.toggle("text-error", isError);
+    }
+
+    function formatMoney(value, currency) {
+      const amount = Number(value);
+      if (!Number.isFinite(amount)) return "—";
+      try {
+        return new Intl.NumberFormat(currentLang === "fr" ? "fr-FR" : "en-US", {
+          style: "currency",
+          currency: currency || "XAF",
+          maximumFractionDigits: 0
+        }).format(amount);
+      } catch (e) {
+        return `${amount.toLocaleString(currentLang === "fr" ? "fr-FR" : "en-US")} ${currency || "XAF"}`;
       }
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = alt;
-      img.referrerPolicy = "no-referrer";
-      main.appendChild(img);
+    }
+
+    function formatBytes(bytes) {
+      const value = Number(bytes);
+      if (!Number.isFinite(value) || value <= 0) return "—";
+      const units = ["B", "KB", "MB", "GB", "TB"];
+      let size = value, index = 0;
+      while (size >= 1024 && index < units.length - 1) {
+        size /= 1024;
+        index++;
+      }
+      return `${size.toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
+    }
+
+    function safeText(value, fallback = "") {
+      return typeof value === "string" && value.trim() ? value.trim() : fallback;
+    }
+
+    function getGalleryImages(product) {
+      const images = [];
+      if (product.image_url) images.push(product.image_url);
+      if (Array.isArray(product.gallery)) {
+        product.gallery.forEach(item => {
+          const url = typeof item === "string" ? item : (item && (item.url || item.image_url));
+          if (typeof url === "string" && url.trim() && !images.includes(url)) images.push(url);
+        });
+      }
+      return images.slice(0, 4);
+    }
+
+    function setGallery(src, button) {
+      const main = document.getElementById("gallery-main");
+      main.src = src;
+      main.classList.remove("hidden");
+      document.getElementById("gallery-placeholder").classList.add("hidden");
+      document.querySelectorAll(".gallery-thumb").forEach(item => {
+        item.classList.remove("border-2", "border-primary");
+        item.classList.add("border", "border-outline-variant/60", "opacity-75");
+      });
+      if (button) {
+        button.classList.remove("border", "border-outline-variant/60", "opacity-75");
+        button.classList.add("border-2", "border-primary");
+      }
+    }
+
+    function renderProduct(product) {
+      currentProduct = product;
+      const title = safeText(product.title, "VENDORA");
+      const description = safeText(product.description, safeText(product.short_description, ""));
+      const currency = safeText(product.currency, "XAF");
+      const regular = Number(product.regular_price);
+      const sale = product.sale_price !== null && product.sale_price !== undefined && Number(product.sale_price) > 0
+        ? Number(product.sale_price) : null;
+      const finalPrice = sale !== null && Number.isFinite(sale) && sale < regular ? sale : regular;
+
+      document.title = `${title} — VENDORA`;
+      document.getElementById("product-title").textContent = title;
+      document.getElementById("breadcrumb-title").textContent = title;
+      document.getElementById("product-description").textContent = description || (currentLang === "fr" ? "Aucune description disponible." : "No description available.");
+      document.getElementById("product-sale-price").textContent = formatMoney(finalPrice, currency);
+
+      const regularEl = document.getElementById("product-regular-price");
+      if (sale !== null && Number.isFinite(regular) && sale < regular) {
+        regularEl.textContent = formatMoney(regular, currency);
+        regularEl.classList.remove("hidden");
+      } else {
+        regularEl.classList.add("hidden");
+      }
+
+      const shareUrl = window.location.href;
+      document.getElementById("share-url").textContent = shareUrl;
+      document.getElementById("product-size").textContent = formatBytes(product.file_size_bytes);
+      const fileName = safeText(product.file_name, "");
+      const extension = fileName.includes(".") ? fileName.split(".").pop().toUpperCase() : "—";
+      document.getElementById("product-format").textContent = extension;
+
+      const images = getGalleryImages(product);
+      const thumbs = document.getElementById("gallery-thumbnails");
+      thumbs.innerHTML = "";
+      if (images.length) {
+        setGallery(images[0], null);
+        document.getElementById("gallery-main").alt = title;
+        images.forEach((src, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = index === 0
+            ? "gallery-thumb rounded-md overflow-hidden border-2 border-primary bg-surface-container"
+            : "gallery-thumb rounded-md overflow-hidden border border-outline-variant/60 bg-surface-container opacity-75 hover:opacity-100 transition-opacity";
+          button.setAttribute("aria-label", `${currentLang === "fr" ? "Afficher l'image" : "Show image"} ${index + 1}`);
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = `${title} ${index + 1}`;
+          img.loading = "lazy";
+          img.className = "w-full aspect-video object-cover";
+          button.appendChild(img);
+          button.addEventListener("click", () => setGallery(src, button));
+          thumbs.appendChild(button);
+        });
+      } else {
+        document.getElementById("gallery-main").classList.add("hidden");
+        document.getElementById("gallery-placeholder").classList.remove("hidden");
+        document.getElementById("gallery-placeholder").querySelector("span:last-child").textContent = translations[currentLang].no_image;
+      }
     }
 
     async function loadProduct() {
+      const slug = new URLSearchParams(window.location.search).get("slug");
       if (!slug) {
-        showError(t.missing);
+        showMessage(translations[currentLang].missing_slug, true);
+        document.getElementById("product-title").textContent = translations[currentLang].not_found;
         return;
       }
 
-      if (!window.supabase || SUPABASE_ANON_KEY === "PASTE_YOUR_PUBLIC_KEY_HERE") {
-        showError(t.error);
+      if (!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        showMessage(translations[currentLang].load_error, true);
         return;
       }
 
-      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      try {
+        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data, error } = await client
+          .from("products")
+          .select("id,title,slug,short_description,description,image_url,gallery,regular_price,sale_price,currency,file_name,file_size_bytes,is_published")
+          .eq("slug", slug)
+          .eq("is_published", true)
+          .maybeSingle();
 
-      const { data, error } = await client
-        .from("products")
-        .select("id,title,slug,short_description,description,image_url,gallery,regular_price,sale_price,currency,is_published")
-        .eq("slug", slug)
-        .eq("is_published", true)
-        .maybeSingle();
-
-      if (error) {
-        console.error("VENDORA product error:", error);
-        showError(t.error);
-        return;
+        if (error) throw error;
+        if (!data) {
+          document.getElementById("product-title").textContent = translations[currentLang].not_found;
+          showMessage(translations[currentLang].not_found, true);
+          return;
+        }
+        renderProduct(data);
+      } catch (error) {
+        console.error("VENDORA product load error:", error);
+        showMessage(translations[currentLang].load_error, true);
       }
-
-      if (!data) {
-        showError(t.missing);
-        return;
-      }
-
-      document.getElementById("loading").hidden = true;
-      document.getElementById("productSection").hidden = false;
-
-      document.title = `${data.title} — VENDORA`;
-      document.getElementById("productTitle").textContent = data.title || "";
-      document.getElementById("shortDescription").textContent = data.short_description || "";
-      document.getElementById("productDescription").textContent = data.description || "";
-
-      const currentPrice = data.sale_price ?? data.regular_price;
-      const currency = data.currency || "XAF";
-      document.getElementById("productPrice").textContent =
-        currentPrice !== null ? `${Number(currentPrice).toLocaleString()} ${currency}` : "";
-
-      const oldPrice = document.getElementById("oldPrice");
-      if (data.sale_price !== null && data.regular_price !== null &&
-          Number(data.sale_price) < Number(data.regular_price)) {
-        oldPrice.textContent = `${Number(data.regular_price).toLocaleString()} ${currency}`;
-      } else {
-        oldPrice.hidden = true;
-      }
-
-      const gallery = Array.isArray(data.gallery) ? data.gallery : [];
-      const images = [data.image_url, ...gallery]
-        .filter(url => typeof url === "string" && url.trim())
-        .slice(0, 12);
-
-      setMainImage(images[0], data.title || t.image);
-
-      const thumbnails = document.getElementById("thumbnails");
-      images.slice(1).forEach(url => {
-        const img = document.createElement("img");
-        img.className = "thumbnail";
-        img.src = url;
-        img.alt = data.title || t.image;
-        img.addEventListener("click", () => setMainImage(url, data.title || t.image));
-        thumbnails.appendChild(img);
-      });
     }
 
+    document.getElementById("copy-link").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        document.getElementById("copy-link").textContent = translations[currentLang].copied;
+      } catch (e) {
+        showMessage(window.location.href);
+      }
+    });
+
+    setLang(getLanguage());
     loadProduct();
   </script>
-</body>
-</html>
+
+
+</body></html>
