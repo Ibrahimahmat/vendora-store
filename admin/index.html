@@ -762,7 +762,11 @@
     });
 
     async function initialize() {
-      if (SUPABASE_ANON_KEY === "sb_publishable_DsHDDgGo4QZbe1B6fb5BEw_d6fWb21b") {
+      if (
+        !SUPABASE_URL ||
+        !SUPABASE_ANON_KEY ||
+        SUPABASE_ANON_KEY === "PASTE_YOUR_PUBLIC_KEY_HERE"
+      ) {
         showLogin();
         message("loginMessage", "Add your Supabase publishable key to the code first.", "error");
         return;
@@ -787,4 +791,3 @@
   </script>
 </body>
 </html>
-
