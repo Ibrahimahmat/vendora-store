@@ -3,5 +3,5 @@
 // NE JAMAIS mettre la clé service_role ni une clé "secret" dans ce fichier.
 window.VENDORA_CONFIG = {
   SUPABASE_URL: "https://qpsjyrnhphutezejfoax.supabase.co",
-  SUPABASE_ANON_KEY: "COLLER_ICI_LA_CLE_ANON_PUBLIQUE"
+  SUPABASE_ANON_KEY: "sb_publishable_DsHDDgGo4QZbe1B6fb5BEw_d6fWb21b"
 };
