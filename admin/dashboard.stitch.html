@@ -1,0 +1,938 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard — VENDORA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#2170E4',
+        'on-primary-container': '#FEFCFF',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'tertiary-container': '#964900',
+        'on-tertiary-container': '#FFEDE4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#2A3040',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#151B2B',
+        'inverse-primary': '#005AC2',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Admin Sidebar (Desktop) -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant/50 p-gutter-md justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="/admin/" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hexagon</span>
+          </span>
+          <div>
+            <span class="font-headline text-title-lg text-on-surface block leading-none">VENDORA</span>
+            <span class="font-mono text-mono-sm text-outline">Owner Console</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="/admin/" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container/20 text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-i18n="nav_dashboard">Dashboard</span>
+          </a>
+          <a href="/admin/upload" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+            <span data-i18n="nav_upload">Upload Product</span>
+          </a>
+          <a href="#orders" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-i18n="nav_orders">Orders &amp; Downloads</span>
+          </a>
+          <a href="#financials" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+            <span data-i18n="nav_financials">Financials</span>
+          </a>
+          <a href="#catalog" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span data-i18n="nav_products">Products (48)</span>
+          </a>
+          <a href="/admin/settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span data-i18n="nav_security">Providers &amp; Security</span>
+          </a>
+          <a href="/" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+            <span data-i18n="nav_storefront">View Storefront</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-md text-on-surface truncate">owner@vendora.digital</p>
+          <p data-i18n="owner_role" class="font-mono text-mono-sm text-outline">Single Owner</p>
+        </div>
+        <a href="/admin/login" aria-label="Sign out" class="text-outline hover:text-error transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 h-16 bg-surface/95 border-b border-outline-variant/50 px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;mobile-admin-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 data-i18n="page_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Store Overview</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center p-1 rounded bg-surface-container border border-outline-variant/60" role="group" aria-label="Language selector">
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container">EN</button>
+            <button type="button" id="lang-fr" onclick="setLang(&#39;fr&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">FR</button>
+          </div>
+          <a href="/admin/upload" aria-label="Upload Product" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] whitespace-nowrap shrink-0 rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md hover:opacity-95 transition-opacity">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+            <span data-i18n="btn_upload" data-design-text-token="label-md" class="hidden sm:inline">Upload Product</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Mobile Admin Nav Drawer -->
+      <div id="mobile-admin-nav" class="hidden lg:hidden bg-surface-container-low border-b border-outline-variant/50 px-gutter-md py-gutter-sm">
+        <nav class="flex flex-wrap gap-gutter-md font-label text-label-md">
+          <a href="/admin/" class="text-primary">Dashboard</a>
+          <a href="/admin/upload" class="text-on-surface-variant">Upload Product</a>
+          <a href="/" class="text-on-surface-variant">Storefront</a>
+        </nav>
+      </div>
+
+      <main class="flex-1 p-gutter-md md:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- KPI Cards Grid: Revenue, Sales, Orders, Downloads, Products -->
+        <section aria-label="Key performance indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <!-- Revenue -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Revenue</span>
+              <span class="w-8 h-8 rounded bg-primary-container/20 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+              </span>
+            </header>
+            <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">$48,920.00</p>
+            <p class="font-body text-body-sm text-success tabular-nums">+18.4% <span class="text-on-surface-variant">vs 30d</span></p>
+          </article>
+
+          <!-- Sales -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Sales</span>
+              <span class="w-8 h-8 rounded bg-secondary-container/30 text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+              </span>
+            </header>
+            <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">1,284</p>
+            <p class="font-body text-body-sm text-success tabular-nums">+12.1% <span class="text-on-surface-variant">vs 30d</span></p>
+          </article>
+
+          <!-- Orders -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Guest Orders</span>
+              <span class="w-8 h-8 rounded bg-primary-container/20 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              </span>
+            </header>
+            <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">1,196</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">99.8% instant</p>
+          </article>
+
+          <!-- Downloads -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Downloads</span>
+              <span class="w-8 h-8 rounded bg-success-container/40 text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_download</span>
+              </span>
+            </header>
+            <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">3,842</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">4.1 TB served</p>
+          </article>
+
+          <!-- Products -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Products</span>
+              <span class="w-8 h-8 rounded bg-tertiary-container/30 text-tertiary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+              </span>
+            </header>
+            <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">48</p>
+            <p class="font-body text-body-sm text-on-surface-variant">6 formats active</p>
+          </article>
+        </section>
+
+        <!-- Revenue Chart & Top Products -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Revenue Trend Chart -->
+          <section class="lg:col-span-8 p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-i18n="chart_title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Revenue &amp; Download Velocity</h2>
+                <p data-i18n="chart_sub" class="font-body text-body-sm text-on-surface-variant">Last 7 days direct guest checkout performance</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary tabular-nums">Peak: $2,480 / day</span>
+            </div>
+
+            <!-- Clean SVG Area Chart -->
+            <div class="w-full h-56 rounded bg-surface-container-low border border-outline-variant/40 p-gutter-md flex items-end">
+              <svg viewBox="0 0 600 180" class="w-full h-full overflow-visible" role="img" aria-label="7-day revenue trend chart">
+                <defs>
+                  <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4D8EFF" stop-opacity="0.35"></stop>
+                    <stop offset="100%" stop-color="#571BC1" stop-opacity="0.02"></stop>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="45" x2="600" y2="45" stroke="#424754" stroke-dasharray="4 4" stroke-width="1"></line>
+                <line x1="0" y1="90" x2="600" y2="90" stroke="#424754" stroke-dasharray="4 4" stroke-width="1"></line>
+                <line x1="0" y1="135" x2="600" y2="135" stroke="#424754" stroke-dasharray="4 4" stroke-width="1"></line>
+                <path d="M0,140 L100,115 L200,125 L300,75 L400,88 L500,35 L600,52 L600,180 L0,180 Z" fill="url(#revGrad)"></path>
+                <polyline fill="none" stroke="#ADC6FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="0,140 100,115 200,125 300,75 400,88 500,35 600,52"></polyline>
+                <circle cx="500" cy="35" r="5" fill="#D0BCFF"></circle>
+              </svg>
+            </div>
+            <div class="flex justify-between font-mono text-mono-sm text-outline tabular-nums">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </section>
+
+          <!-- Top Products -->
+          <section id="catalog" class="lg:col-span-4 p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+            <h2 data-i18n="top_releases" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Top Releases</h2>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant/40">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Kinetix Audio Engine v3</p>
+                  <p class="font-mono text-mono-sm text-outline tabular-nums">412 downloads · ZIP</p>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">$32,548</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant/40">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Procedural Shaders</p>
+                  <p class="font-mono text-mono-sm text-outline tabular-nums">198 downloads · MP4</p>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">$10,692</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant/40">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Obsidian SaaS System</p>
+                  <p class="font-mono text-mono-sm text-outline tabular-nums">145 downloads · Folder</p>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">$9,280</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Solaris Drift Game</p>
+                  <p class="font-mono text-mono-sm text-outline tabular-nums">310 downloads · RAR</p>
+                </div>
+                <span class="font-mono text-mono-md text-primary tabular-nums">$8,990</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Recent Guest Orders & Downloads Table -->
+        <section id="orders" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-i18n="recent_orders" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Recent Guest Orders &amp; Downloads</h2>
+            <span class="font-mono text-mono-sm text-outline">Live telemetry</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md bg-surface-container border border-outline-variant/60">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low">
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Order ID</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Guest Email</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Product</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Delivery</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Amount</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/40">
+                <tr class="hover:bg-surface-container-high/50">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary tabular-nums">#VND-8492</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-on-surface-variant">claire.dubois@atelier.fr</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-on-surface">Kinetix Audio Engine v3</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-1 font-label text-label-sm text-success">Downloaded (1.2 GB)</span></td>
+                  <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$79.00</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-high/50">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary tabular-nums">#VND-8491</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-on-surface-variant">marcus.chen@dev.io</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-on-surface">Obsidian SaaS System 2.0</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-1 font-label text-label-sm text-success">Link Sent</span></td>
+                  <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$64.00</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-high/50">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary tabular-nums">#VND-8490</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-on-surface-variant">lucas.meyer@berlin.de</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-on-surface">Solaris Drift: Director’s Cut</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="inline-flex items-center gap-1 font-label text-label-sm text-success">Downloaded (4.8 GB)</span></td>
+                  <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$29.00</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!-- Financial Management Section -->
+        <section id="financials" class="pt-gutter-xl border-t border-outline-variant/50 flex flex-col gap-gutter-xl">
+          <!-- Section Header & Merchant Account Switcher -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+                <h2 data-i18n="fin_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Financial Management</h2>
+                <span data-i18n="fin_badge" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/20 text-primary font-label text-label-sm">Owner Merchant Accounts</span>
+              </div>
+              <p data-i18n="fin_sub" class="font-body text-body-md text-on-surface-variant">
+                Real provider-confirmed settlement balances compared against estimated gross sales revenue. All funds settle directly to VENDORA owner accounts.
+              </p>
+            </div>
+
+            <!-- Merchant Provider Selector & Conditional Withdraw Funds Button -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <label class="flex items-center gap-gutter-xs min-w-0">
+                <span class="sr-only">Merchant Payment Provider</span>
+                <select id="provider-select" onchange="switchProvider(this.value)" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="stripe">Stripe Merchant (acct_1VND92... · Withdrawals On)</option>
+                  <option value="paypal">PayPal Commerce (MERCH-8841 · Auto-Sweep Only)</option>
+                </select>
+              </label>
+
+              <button id="withdraw-btn" type="button" onclick="document.getElementById(&#39;withdraw-toast&#39;).classList.remove(&#39;hidden&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+                <span data-i18n="btn_withdraw" data-design-text-token="label-md">Withdraw Funds</span>
+              </button>
+
+              <span id="no-withdraw-note" class="hidden px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 font-label text-label-sm text-on-surface-variant">
+                Manual withdrawals unsupported by provider
+              </span>
+            </div>
+          </div>
+
+          <!-- Withdrawal Confirmation Toast -->
+          <div id="withdraw-toast" class="hidden p-gutter-md rounded-md bg-success-container/40 border border-success/50 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">check_circle</span>
+              <p class="font-label text-label-md text-on-success-container">Payout request initiated for $18,450.00 to owner bank account (IBAN •••• 4829).</p>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;withdraw-toast&#39;).classList.add(&#39;hidden&#39;)" aria-label="Dismiss" class="text-on-success-container hover:opacity-80">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- VENDORA PAY Verified Webhook Notification -->
+          <div id="webhook-notice" class="p-gutter-md rounded-md bg-primary-container/15 border border-primary/40 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-primary text-[20px] shrink-0" aria-hidden="true">notifications_active</span>
+              <p class="font-body text-body-sm text-on-surface">
+                <span class="font-label text-primary">VENDORA PAY Webhook Confirmed:</span> Order <span class="font-mono text-mono-sm">#VND-8495</span> (48 500 FCFA via CinetPay) credited directly to your merchant account; download unlocked for customer.
+              </p>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;webhook-notice&#39;).classList.add(&#39;hidden&#39;)" aria-label="Dismiss notification" class="text-outline hover:text-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- 4 Financial Summary Cards (Distinguishing Provider-Confirmed vs Estimated) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <!-- Available Merchant Balance (Provider-Confirmed) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-primary/40">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-i18n="fin_avail_label" class="font-label text-label-md text-on-surface-variant">Available Balance</span>
+                <span data-i18n="fin_avail_badge" class="px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">Confirmed</span>
+              </header>
+              <p id="fin-available" class="font-mono text-mono-lg text-primary tabular-nums">$18,450.00</p>
+              <p data-i18n="fin_avail_sub" class="font-body text-body-sm text-on-surface-variant">Provider-confirmed &amp; ready for payout</p>
+            </article>
+
+            <!-- Total Revenue (Estimated vs Confirmed) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-i18n="fin_rev_label" class="font-label text-label-md text-on-surface-variant">Total Revenue</span>
+                <span data-i18n="fin_rev_badge" class="px-gutter-sm py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label text-label-sm">Estimated</span>
+              </header>
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums">$48,920.00</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Net settled: $45,610.40</p>
+            </article>
+
+            <!-- Pending Payments -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-i18n="fin_pending_label" class="font-label text-label-md text-on-surface-variant">Pending Payments</span>
+                <span data-i18n="fin_pending_badge" class="px-gutter-sm py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label text-label-sm">Clearing</span>
+              </header>
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums">$2,140.00</p>
+              <p data-i18n="fin_pending_sub" class="font-body text-body-sm text-on-surface-variant tabular-nums">14 transactions awaiting settlement</p>
+            </article>
+
+            <!-- Completed Transactions -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span data-i18n="fin_tx_label" class="font-label text-label-md text-on-surface-variant">Completed Txns</span>
+                <span class="w-7 h-7 rounded bg-primary-container/20 text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+                </span>
+              </header>
+              <p class="font-mono text-mono-lg text-on-surface tabular-nums">1,182</p>
+              <p class="font-body text-body-sm text-success tabular-nums">98.8% success · 14 refunds</p>
+            </article>
+          </div>
+
+          <!-- Financial Overview Chart & Merchant Payment Account Info -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <!-- Confirmed vs Estimated Revenue Breakdown Chart -->
+            <section class="lg:col-span-7 p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-i18n="fin_chart_title" class="font-title text-title-lg text-on-surface">Confirmed Settlements vs. Estimated Sales</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Monthly comparison after processor fees &amp; refunds</p>
+                </div>
+                <div class="flex items-center gap-gutter-md font-label text-label-sm">
+                  <span class="flex items-center gap-1 text-primary"><span class="w-2.5 h-2.5 rounded-sm bg-primary inline-block"></span>Confirmed</span>
+                  <span class="flex items-center gap-1 text-secondary"><span class="w-2.5 h-2.5 rounded-sm bg-secondary inline-block"></span>Estimated</span>
+                </div>
+              </div>
+
+              <!-- Grouped Bar Chart -->
+              <div class="grid grid-cols-6 gap-gutter-md items-end h-44 pt-gutter-md px-gutter-sm rounded bg-surface-container-low border border-outline-variant/40">
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-32">
+                    <div class="w-3 bg-primary rounded-t" style="height: 55%"></div>
+                    <div class="w-3 bg-secondary/70 rounded-t" style="height: 62%"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-outline pb-1">Jul</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-32">
+                    <div class="w-3 bg-primary rounded-t" style="height: 64%"></div>
+                    <div class="w-3 bg-secondary/70 rounded-t" style="height: 70%"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-outline pb-1">Aug</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-32">
+                    <div class="w-3 bg-primary rounded-t" style="height: 58%"></div>
+                    <div class="w-3 bg-secondary/70 rounded-t" style="height: 65%"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-outline pb-1">Sep</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-32">
+                    <div class="w-3 bg-primary rounded-t" style="height: 76%"></div>
+                    <div class="w-3 bg-secondary/70 rounded-t" style="height: 82%"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-outline pb-1">Oct</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-32">
+                    <div class="w-3 bg-primary rounded-t" style="height: 84%"></div>
+                    <div class="w-3 bg-secondary/70 rounded-t" style="height: 92%"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-outline pb-1">Nov</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="w-full flex items-end justify-center gap-1 h-32">
+                    <div class="w-3 bg-primary rounded-t" style="height: 90%"></div>
+                    <div class="w-3 bg-secondary/70 rounded-t" style="height: 98%"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-outline pb-1">Dec</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Merchant Payment Account Information -->
+            <section class="lg:col-span-5 p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                  <h3 data-i18n="fin_merchant_title" class="font-title text-title-lg text-on-surface">Merchant Payment Account</h3>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">Verified</span>
+                </div>
+                <p id="merchant-provider-desc" class="font-body text-body-sm text-on-surface-variant">
+                  Primary Stripe merchant account owned by VENDORA Studio. Supports on-demand manual withdrawals.
+                </p>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded bg-surface-container-low border border-outline-variant/40 font-body text-body-sm">
+                <div>
+                  <dt class="text-outline">Account ID</dt>
+                  <dd id="merchant-acct-id" class="font-mono text-mono-sm text-on-surface">acct_1VND92K8x</dd>
+                </div>
+                <div>
+                  <dt class="text-outline">Settlement Currency</dt>
+                  <dd class="font-mono text-mono-sm text-on-surface">USD / EUR</dd>
+                </div>
+                <div>
+                  <dt class="text-outline">Payout Destination</dt>
+                  <dd class="font-mono text-mono-sm text-on-surface">BNP •••• 4829</dd>
+                </div>
+                <div>
+                  <dt class="text-outline">Withdrawals</dt>
+                  <dd id="merchant-withdraw-cap" class="font-label text-label-sm text-success">Supported (Instant/ACH)</dd>
+                </div>
+              </dl>
+
+              <div class="flex items-center justify-between text-body-sm font-body text-on-surface-variant pt-gutter-xs border-t border-outline-variant/40">
+                <span>Next automatic payout: Dec 04, 2026</span>
+                <span class="font-mono text-mono-sm text-primary">Fee: 2.9% + $0.30</span>
+              </div>
+            </section>
+          </div>
+
+          <!-- Financial Reports Filters (Date, Country, Currency) -->
+          <section class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div>
+                <h3 data-i18n="fin_tx_history" class="font-title text-title-lg text-on-surface">Transaction History &amp; Financial Reports</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Filter by date range, customer country, or settlement currency. Manage refunds directly per transaction.</p>
+              </div>
+
+              <!-- Date, Country & Currency Filters -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <select id="filter-date" onchange="filterTransactions()" aria-label="Date range" class="min-h-[40px] px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="all">Last 30 Days</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="today">Today</option>
+                </select>
+                <select id="filter-country" onchange="filterTransactions()" aria-label="Country filter" class="min-h-[40px] px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="all">All Countries</option>
+                  <option value="FR">France (FR)</option>
+                  <option value="US">United States (US)</option>
+                  <option value="DE">Germany (DE)</option>
+                </select>
+                <select id="filter-currency" onchange="filterTransactions()" aria-label="Currency filter" class="min-h-[40px] px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="all">All Currencies</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Detailed Transaction & Refund Table (VENDORA PAY Direct Merchant) -->
+            <div class="w-full overflow-x-auto rounded-md bg-surface-container-low border border-outline-variant/50">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant/60 bg-surface-container">
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Payment Ref</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Provider &amp; Account</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Product &amp; Customer</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Country</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span class="font-label text-label-md text-on-surface-variant">Gross</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span class="font-label text-label-md text-on-surface-variant">Fee / Net</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Payment / Settlement</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span class="font-label text-label-md text-on-surface-variant">Action</span></th>
+                  </tr>
+                </thead>
+                <tbody id="tx-table-body" class="divide-y divide-outline-variant/40">
+                  <tr class="tx-row hover:bg-surface-container-high/40" data-country="FR" data-currency="EUR" data-date="today">
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-mono text-mono-sm text-primary block">pi_3Qx8L2VND920</span>
+                      <span class="font-mono text-mono-sm text-outline tabular-nums">2026-12-02</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-label text-label-sm text-on-surface block">Stripe</span>
+                      <span class="font-mono text-mono-sm text-outline">acct_1VND92</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-label text-label-sm text-on-surface block">Kinetix Audio v3</span>
+                      <span class="font-body text-body-sm text-outline">claire.dubois@atelier.fr</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface">FR · EUR</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">€74.00</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <span class="font-mono text-mono-sm text-outline block tabular-nums">-€2.45</span>
+                      <span class="font-mono text-mono-sm text-success tabular-nums">€71.55</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="tx-status font-label text-label-sm text-success block">Confirmed</span>
+                      <span class="font-mono text-mono-sm text-outline">Settled to Merchant</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <button type="button" onclick="issueRefund(this)" class="whitespace-nowrap px-gutter-sm py-1 rounded bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-error hover:border-error/60 font-label text-label-sm transition-colors">Issue Refund</button>
+                    </td>
+                  </tr>
+                  <tr class="tx-row hover:bg-surface-container-high/40" data-country="US" data-currency="USD" data-date="7d">
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-mono text-mono-sm text-primary block">flw_8821K9VND411</span>
+                      <span class="font-mono text-mono-sm text-outline tabular-nums">2026-12-01</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-label text-label-sm text-on-surface block">Flutterwave</span>
+                      <span class="font-mono text-mono-sm text-outline">flw_merch_441</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-label text-label-sm text-on-surface block">Obsidian SaaS 2.0</span>
+                      <span class="font-body text-body-sm text-outline">marcus.chen@dev.io</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface">US · USD</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$64.00</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <span class="font-mono text-mono-sm text-outline block tabular-nums">Pending</span>
+                      <span class="font-mono text-mono-sm text-outline tabular-nums">—</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="tx-status font-label text-label-sm text-tertiary block">Confirmed</span>
+                      <span class="font-mono text-mono-sm text-outline">Clearing at Provider</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <span class="font-label text-label-sm text-outline">Clearing</span>
+                    </td>
+                  </tr>
+                  <tr class="tx-row hover:bg-surface-container-high/40" data-country="DE" data-currency="EUR" data-date="7d">
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-mono text-mono-sm text-primary block">pp_3Qx4M1VND108</span>
+                      <span class="font-mono text-mono-sm text-outline tabular-nums">2026-11-29</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-label text-label-sm text-on-surface block">PayPal</span>
+                      <span class="font-mono text-mono-sm text-outline">MERCH-8841</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="font-label text-label-sm text-on-surface block">Solaris Drift Cut</span>
+                      <span class="font-body text-body-sm text-outline">lucas.meyer@berlin.de</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface">DE · EUR</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-outline line-through tabular-nums">€27.00</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <span class="font-mono text-mono-sm text-outline block tabular-nums">€0.00</span>
+                      <span class="font-mono text-mono-sm text-outline tabular-nums">€0.00</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span class="tx-status font-label text-label-sm text-error block">Refunded</span>
+                      <span class="font-mono text-mono-sm text-outline">Reversed</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md text-right">
+                      <span class="font-label text-label-sm text-outline">Closed</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Payout & Withdrawal History -->
+          <section class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-i18n="fin_payout_history" class="font-title text-title-lg text-on-surface">Payout &amp; Withdrawal History</h3>
+              <span class="font-mono text-mono-sm text-outline">Owner bank settlements</span>
+            </div>
+
+            <div class="w-full overflow-x-auto rounded-md bg-surface-container-low border border-outline-variant/50">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant/60 bg-surface-container">
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Payout Ref</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Destination</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Date</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span class="font-label text-label-md text-on-surface-variant">Net Payout</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/40">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">po_99281VND</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-sm text-on-surface">BNP Paribas •••• 4829</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-28</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-sm text-success">Settled</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$14,200.00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">po_98104VND</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-sm text-on-surface">BNP Paribas •••• 4829</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026-11-14</span></td>
+                    <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-sm text-success">Settled</span></td>
+                    <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$12,960.40</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchProvider(provider) {
+      const withdrawBtn = document.getElementById('withdraw-btn');
+      const noWithdrawNote = document.getElementById('no-withdraw-note');
+      const acctId = document.getElementById('merchant-acct-id');
+      const cap = document.getElementById('merchant-withdraw-cap');
+      const desc = document.getElementById('merchant-provider-desc');
+      const avail = document.getElementById('fin-available');
+
+      if (provider === 'stripe') {
+        withdrawBtn.classList.remove('hidden');
+        noWithdrawNote.classList.add('hidden');
+        acctId.textContent = 'acct_1VND92K8x';
+        cap.textContent = 'Supported (Instant/ACH)';
+        cap.className = 'font-label text-label-sm text-success';
+        desc.textContent = 'Primary Stripe merchant account owned by VENDORA Studio. Supports on-demand manual withdrawals.';
+        avail.textContent = '$18,450.00';
+      } else {
+        withdrawBtn.classList.add('hidden');
+        noWithdrawNote.classList.remove('hidden');
+        acctId.textContent = 'MERCH-8841-EU';
+        cap.textContent = 'Auto-Sweep Only';
+        cap.className = 'font-label text-label-sm text-outline';
+        desc.textContent = 'PayPal Commerce account owned by VENDORA Studio. Balances sweep automatically; manual withdrawals are disabled.';
+        avail.textContent = '$4,120.00';
+      }
+    }
+
+    function filterTransactions() {
+      const country = document.getElementById('filter-country').value;
+      const currency = document.getElementById('filter-currency').value;
+      const date = document.getElementById('filter-date').value;
+      document.querySelectorAll('.tx-row').forEach(row => {
+        const matchCountry = country === 'all' || row.dataset.country === country;
+        const matchCurrency = currency === 'all' || row.dataset.currency === currency;
+        const matchDate = date === 'all' || row.dataset.date === date || (date === '7d' && row.dataset.date === 'today');
+        row.classList.toggle('hidden', !(matchCountry && matchCurrency && matchDate));
+      });
+    }
+
+    function issueRefund(btn) {
+      const row = btn.closest('tr');
+      const status = row.querySelector('.tx-status');
+      status.textContent = currentLang === 'fr' ? 'Remboursée' : 'Refunded';
+      status.className = 'tx-status font-label text-label-sm text-error';
+      btn.parentElement.innerHTML = `<span class="font-label text-label-sm text-outline">${currentLang === 'fr' ? 'Clôturée' : 'Closed'}</span>`;
+    }
+
+    const i18n = {
+      en: {
+        nav_dashboard: 'Dashboard',
+        nav_upload: 'Upload Product',
+        nav_orders: 'Orders & Downloads',
+        nav_financials: 'Financials',
+        nav_products: 'Products (48)',
+        nav_security: 'Providers & Security',
+        nav_storefront: 'View Storefront',
+        owner_role: 'Single Owner',
+        page_title: 'Store Overview',
+        btn_upload: 'Upload Product',
+        kpi_revenue: 'Total Revenue',
+        kpi_sales: 'Total Sales',
+        kpi_orders: 'Guest Orders',
+        kpi_orders_sub: '99.8% instant',
+        kpi_downloads: 'Downloads',
+        kpi_downloads_sub: '4.1 TB served',
+        kpi_products: 'Active Products',
+        kpi_products_sub: '6 formats active',
+        vs_30d: 'vs 30d',
+        chart_title: 'Revenue & Download Velocity',
+        chart_sub: 'Last 7 days direct guest checkout performance',
+        top_releases: 'Top Releases',
+        recent_orders: 'Recent Guest Orders & Downloads',
+        fin_title: 'Financial Management',
+        fin_badge: 'Owner Merchant Accounts',
+        fin_sub: 'Real provider-confirmed settlement balances compared against estimated gross sales revenue. All funds settle directly to VENDORA owner accounts.',
+        btn_withdraw: 'Withdraw Funds',
+        fin_avail_label: 'Available Balance',
+        fin_avail_badge: 'Confirmed',
+        fin_avail_sub: 'Provider-confirmed & ready for payout',
+        fin_rev_label: 'Total Revenue',
+        fin_rev_badge: 'Estimated',
+        fin_pending_label: 'Pending Payments',
+        fin_pending_badge: 'Clearing',
+        fin_pending_sub: '14 transactions awaiting settlement',
+        fin_tx_label: 'Completed Txns',
+        fin_chart_title: 'Confirmed Settlements vs. Estimated Sales',
+        fin_merchant_title: 'Merchant Payment Account',
+        fin_tx_history: 'Transaction History & Financial Reports',
+        fin_payout_history: 'Payout & Withdrawal History'
+      },
+      fr: {
+        nav_dashboard: 'Tableau de bord',
+        nav_upload: 'Publier un produit',
+        nav_orders: 'Commandes & Téléchargements',
+        nav_financials: 'Finances',
+        nav_products: 'Produits (48)',
+        nav_security: 'Prestataires & Sécurité',
+        nav_storefront: 'Voir la boutique',
+        owner_role: 'Propriétaire unique',
+        page_title: 'Aperçu de la boutique',
+        btn_upload: 'Publier un produit',
+        kpi_revenue: 'Revenu total',
+        kpi_sales: 'Ventes totales',
+        kpi_orders: 'Commandes invités',
+        kpi_orders_sub: '99,8 % instantanées',
+        kpi_downloads: 'Téléchargements',
+        kpi_downloads_sub: '4,1 To servis',
+        kpi_products: 'Produits actifs',
+        kpi_products_sub: '6 formats actifs',
+        vs_30d: 'vs 30 j',
+        chart_title: 'Vélocité des revenus & téléchargements',
+        chart_sub: 'Performance du paiement invité sur les 7 derniers jours',
+        top_releases: 'Meilleures sorties',
+        recent_orders: 'Commandes invités & téléchargements récents',
+        fin_title: 'Gestion financière',
+        fin_badge: 'Comptes marchands du propriétaire',
+        fin_sub: 'Soldes de règlement confirmés par le prestataire comparés au chiffre d’affaires brut estimé. Tous les fonds sont versés directement sur les comptes du propriétaire VENDORA.',
+        btn_withdraw: 'Retirer les fonds',
+        fin_avail_label: 'Solde disponible',
+        fin_avail_badge: 'Confirmé',
+        fin_avail_sub: 'Confirmé par le prestataire et prêt au versement',
+        fin_rev_label: 'Revenu total',
+        fin_rev_badge: 'Estimé',
+        fin_pending_label: 'Paiements en attente',
+        fin_pending_badge: 'Compensation',
+        fin_pending_sub: '14 transactions en attente de règlement',
+        fin_tx_label: 'Transactions réussies',
+        fin_chart_title: 'Règlements confirmés vs Ventes estimées',
+        fin_merchant_title: 'Compte de paiement marchand',
+        fin_tx_history: 'Historique des transactions & rapports financiers',
+        fin_payout_history: 'Historique des versements & retraits'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('vendora_lang', lang); } catch(e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      const enBtn = document.getElementById('lang-en');
+      const frBtn = document.getElementById('lang-fr');
+      if (enBtn && frBtn) {
+        if (lang === 'en') {
+          enBtn.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container';
+          frBtn.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface';
+        } else {
+          frBtn.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container';
+          enBtn.className = 'px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface';
+        }
+      }
+    }
+
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('vendora_lang'); } catch(e) {}
+      const initial = (saved === 'fr' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en');
+      setLang(initial);
+    })();
+  </script>
+
+
+</body></html>

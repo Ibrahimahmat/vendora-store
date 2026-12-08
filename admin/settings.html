@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Providers, Security &amp; Settings — VENDORA Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#2170E4',
+        'on-primary-container': '#FEFCFF',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'tertiary-container': '#964900',
+        'on-tertiary-container': '#FFEDE4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#2A3040',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#151B2B',
+        'inverse-primary': '#005AC2',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Admin Sidebar (Shared Shell) -->
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant/50 p-gutter-md justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="/admin/" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hexagon</span>
+          </span>
+          <div>
+            <span class="font-headline text-title-lg text-on-surface block leading-none">VENDORA</span>
+            <span class="font-mono text-mono-sm text-outline">Owner Console</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="/admin/" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-i18n="nav_dash">Dashboard</span>
+          </a>
+          <a href="/admin/upload" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_upload</span>
+            <span data-i18n="nav_upload">Upload Product</span>
+          </a>
+          <a href="/admin/#financials" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+            <span data-i18n="nav_fin">Financials</span>
+          </a>
+          <a href="/admin/settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container/20 text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span data-i18n="nav_settings">Providers &amp; Security</span>
+          </a>
+          <a href="/" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+            <span data-i18n="nav_store">View Storefront</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-md bg-surface-container border border-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <p class="font-label text-label-md text-on-surface truncate">owner@vendora.digital</p>
+          <p class="font-mono text-mono-sm text-outline">Single Owner</p>
+        </div>
+        <a href="/admin/login" aria-label="Sign out" class="text-outline hover:text-error transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-surface/95 border-b border-outline-variant/50 px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <h1 data-i18n="page_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Payment Providers, Security &amp; Settings</h1>
+        <div class="inline-flex items-center p-1 rounded bg-surface-container border border-outline-variant/60" role="group" aria-label="Language selector">
+          <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container">EN</button>
+          <button type="button" id="lang-fr" onclick="setLang(&#39;fr&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">FR</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md md:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- VENDORA PAY: Payment Provider Management -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xs">
+                <h2 data-i18n="prov_title" class="font-title text-title-lg text-on-surface">VENDORA PAY — Payment Provider Management</h2>
+                <span data-i18n="direct_badge" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/20 text-primary font-label text-label-sm">Direct Merchant Collection · No Wallet</span>
+              </div>
+              <p data-i18n="prov_sub" class="font-body text-body-sm text-on-surface-variant">Owner-owned merchant processors. Secret API keys are encrypted server-side and never exposed in frontend code.</p>
+            </div>
+            <button type="button" onclick="toggleProviderForm()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] whitespace-nowrap shrink-0 rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-i18n="btn_add_prov">Add Payment Provider</span>
+            </button>
+          </div>
+
+          <!-- Add / Edit Provider Configuration Panel -->
+          <div id="provider-config-panel" class="hidden p-gutter-lg rounded-md bg-surface-container border border-primary/50 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-i18n="cfg_title" class="font-title text-title-md text-on-surface">Configure Payment Provider</h3>
+              <span id="api-test-status" class="hidden px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">API Connection Verified (200 OK)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="cfg_name" class="font-label text-label-md text-on-surface">Provider</span>
+                <select id="cfg-provider-name" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="Flutterwave">Flutterwave</option>
+                  <option value="CinetPay">CinetPay</option>
+                  <option value="PayPal">PayPal Commerce</option>
+                  <option value="Stripe">Stripe Merchant</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="cfg_mode" class="font-label text-label-md text-on-surface">Environment Mode</span>
+                <select id="cfg-provider-mode" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="live">Live Mode (Production)</option>
+                  <option value="test">Test Mode (Sandbox)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="cfg_endpoint" class="font-label text-label-md text-on-surface">API Endpoint</span>
+                <input type="url" value="https://api.flutterwave.com/v3" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="cfg_pub" class="font-label text-label-md text-on-surface">Public Key / Client ID</span>
+                <input type="text" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="cfg_sec" class="font-label text-label-md text-on-surface">Secret Key (Server-Side Vault)</span>
+                <input type="password" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="cfg_webhook" class="font-label text-label-md text-on-surface">Webhook Secret</span>
+                <input type="password" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant/40">
+              <span data-i18n="cfg_sec_note" class="font-mono text-mono-sm text-outline">Secret keys are stored encrypted on the server and never sent to the browser.</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" onclick="testProviderApi()" class="px-gutter-md py-gutter-xs min-h-[40px] rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest">
+                  <span data-i18n="btn_test_api">Test API Connection</span>
+                </button>
+                <button type="button" onclick="toggleProviderForm()" class="px-gutter-md py-gutter-xs min-h-[40px] rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">
+                  <span data-i18n="btn_cancel">Cancel</span>
+                </button>
+                <button type="button" onclick="toggleProviderForm()" class="px-gutter-md py-gutter-xs min-h-[40px] rounded bg-primary-container text-on-primary-container font-label text-label-md">
+                  <span data-i18n="btn_save">Save Provider</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <!-- Flutterwave -->
+            <article class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Flutterwave</h3>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">Live · Active</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">KE, NG, GH, ZA, UG, TZ, UK, US · M-Pesa, Cards, Bank</p>
+                <p class="font-mono text-mono-sm text-primary">Withdrawals: Supported</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant/40 font-label text-label-sm">
+                <button type="button" onclick="openProviderEdit(&#39;Flutterwave&#39;)" class="text-primary hover:underline">Edit</button>
+                <button type="button" onclick="toggleProviderActive(this)" class="text-on-surface-variant hover:text-on-surface">Deactivate</button>
+                <button type="button" onclick="this.closest(&#39;article&#39;).classList.add(&#39;hidden&#39;)" class="text-error hover:underline ml-auto">Remove</button>
+              </div>
+            </article>
+
+            <!-- CinetPay -->
+            <article class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">CinetPay</h3>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">Live · Active</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">CI, SN, CM, BF, ML, TG, BJ, CD · MTN, Orange, Wave, Moov</p>
+                <p class="font-mono text-mono-sm text-primary">Withdrawals: Supported</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant/40 font-label text-label-sm">
+                <button type="button" onclick="openProviderEdit(&#39;CinetPay&#39;)" class="text-primary hover:underline">Edit</button>
+                <button type="button" onclick="toggleProviderActive(this)" class="text-on-surface-variant hover:text-on-surface">Deactivate</button>
+                <button type="button" onclick="this.closest(&#39;article&#39;).classList.add(&#39;hidden&#39;)" class="text-error hover:underline ml-auto">Remove</button>
+              </div>
+            </article>
+
+            <!-- PayPal -->
+            <article class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">PayPal</h3>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">Live · Active</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">US, FR, DE, CA, GB · PayPal Express · USD, EUR, CAD</p>
+                <p class="font-mono text-mono-sm text-outline">Withdrawals: Auto-Sweep</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant/40 font-label text-label-sm">
+                <button type="button" onclick="openProviderEdit(&#39;PayPal&#39;)" class="text-primary hover:underline">Edit</button>
+                <button type="button" onclick="toggleProviderActive(this)" class="text-on-surface-variant hover:text-on-surface">Deactivate</button>
+                <button type="button" onclick="this.closest(&#39;article&#39;).classList.add(&#39;hidden&#39;)" class="text-error hover:underline ml-auto">Remove</button>
+              </div>
+            </article>
+
+            <!-- Stripe -->
+            <article class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Stripe</h3>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label text-label-sm">Test Mode</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">US, FR, DE, CA, GB · Visa, Mastercard, SEPA/ACH</p>
+                <p class="font-mono text-mono-sm text-primary">Withdrawals: Supported</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-outline-variant/40 font-label text-label-sm">
+                <button type="button" onclick="openProviderEdit(&#39;Stripe&#39;)" class="text-primary hover:underline">Edit</button>
+                <button type="button" onclick="toggleProviderActive(this)" class="text-on-surface-variant hover:text-on-surface">Deactivate</button>
+                <button type="button" onclick="this.closest(&#39;article&#39;).classList.add(&#39;hidden&#39;)" class="text-error hover:underline ml-auto">Remove</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Country & Payment Method Matrix (Official Provider Coverage) -->
+        <section class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-i18n="country_title" class="font-title text-title-lg text-on-surface">Country &amp; Payment Method Control</h2>
+              <p data-i18n="country_sub" class="font-body text-body-sm text-on-surface-variant">Officially supported countries, currencies, and payment methods per provider. Disabled or unsupported methods are hidden at checkout.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="matrix-provider" onchange="filterCountryMatrix()" aria-label="Filter by provider" class="min-h-[40px] px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option value="all">All Providers</option>
+                <option value="CinetPay">CinetPay</option>
+                <option value="Flutterwave">Flutterwave</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Stripe">Stripe</option>
+              </select>
+              <input id="matrix-search" type="search" oninput="filterCountryMatrix()" placeholder="Search country..." class="min-h-[40px] px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-md bg-surface-container-low border border-outline-variant/50">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container">
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Country</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Currencies</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Assigned Provider</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Enabled Payment Methods</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span class="font-label text-label-md text-on-surface-variant">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/40">
+                <tr class="country-row" data-provider="CinetPay" data-country="cote d&#39;ivoire ci">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface">Côte d&#39;Ivoire (CI)</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">XOF</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface">CinetPay</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-wrap gap-2 font-label text-label-sm">
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>MTN</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Orange</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Moov</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Wave</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Visa/MC</span></label>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <label class="inline-flex items-center gap-1 font-label text-label-sm text-success"><input type="checkbox" checked class="rounded text-success"><span>Active</span></label>
+                  </td>
+                </tr>
+                <tr class="country-row" data-provider="Flutterwave" data-country="kenya ke">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface">Kenya (KE)</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">KES, USD</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface">Flutterwave</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-wrap gap-2 font-label text-label-sm">
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>M-Pesa</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Airtel Money</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Visa/MC</span></label>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <label class="inline-flex items-center gap-1 font-label text-label-sm text-success"><input type="checkbox" checked class="rounded text-success"><span>Active</span></label>
+                  </td>
+                </tr>
+                <tr class="country-row" data-provider="Flutterwave" data-country="nigeria ng">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface">Nigeria (NG)</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">NGN, USD</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface">Flutterwave</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-wrap gap-2 font-label text-label-sm">
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Local Bank Transfer</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Visa/MC</span></label>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <label class="inline-flex items-center gap-1 font-label text-label-sm text-success"><input type="checkbox" checked class="rounded text-success"><span>Active</span></label>
+                  </td>
+                </tr>
+                <tr class="country-row" data-provider="PayPal Stripe" data-country="france fr">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface">France (FR)</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">EUR, USD</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface">Stripe + PayPal</span></td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-wrap gap-2 font-label text-label-sm">
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>Visa/MC</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>PayPal</span></label>
+                      <label class="inline-flex items-center gap-1"><input type="checkbox" checked class="rounded text-primary"><span>SEPA Bank</span></label>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <label class="inline-flex items-center gap-1 font-label text-label-sm text-success"><input type="checkbox" checked class="rounded text-success"><span>Active</span></label>
+                  </td>
+                </tr>
+                <tr class="country-row" data-provider="CinetPay Flutterwave PayPal Stripe" data-country="unsupported restricted">
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface-variant">Restricted / Unserviced Regions</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant">—</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant">None</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-sm text-on-surface-variant">No supported methods</span></td>
+                  <td class="px-gutter-md py-gutter-md text-right"><span class="px-gutter-sm py-0.5 rounded-full bg-error-container/40 text-error font-label text-label-sm">Unsupported</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Security Logs -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-i18n="sec_title" class="font-title text-title-lg text-on-surface">Security &amp; Audit Logs</h2>
+            <span class="font-mono text-mono-sm text-outline">Immutable owner trail</span>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-md bg-surface-container border border-outline-variant/60">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant/60 bg-surface-container-low">
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Event</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">Actor</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm"><span class="font-label text-label-md text-on-surface-variant">IP / Region</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span class="font-label text-label-md text-on-surface-variant">Timestamp</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/40">
+                <tr>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface">Owner Console Sign-In (2FA)</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">owner@vendora.digital</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant">185.22.14.9 (FR)</span></td>
+                  <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-sm text-outline tabular-nums">2026-12-02 10:42 UTC</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface">CinetPay &amp; Flutterwave Webhook Verified</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant">system-webhook</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant">54.187.205.235 (US)</span></td>
+                  <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-sm text-outline tabular-nums">2026-12-02 09:15 UTC</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-md text-on-surface">Payout Initiated ($14,200.00)</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-primary">owner@vendora.digital</span></td>
+                  <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-sm text-on-surface-variant">185.22.14.9 (FR)</span></td>
+                  <td class="px-gutter-md py-gutter-md text-right"><span class="font-mono text-mono-sm text-outline tabular-nums">2026-11-28 16:04 UTC</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- System Settings -->
+        <section class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <h2 data-i18n="sys_title" class="font-title text-title-lg text-on-surface">System Settings</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant/40 flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Single-Owner Mode</p>
+                <p class="font-body text-body-sm text-on-surface-variant">External seller registration &amp; commissions disabled</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">Enforced</span>
+            </div>
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant/40 flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Guest Checkout Only</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Customers buy via shared links with zero sign-up</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">Active</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleProviderForm() {
+      document.getElementById('provider-config-panel').classList.toggle('hidden');
+      document.getElementById('api-test-status').classList.add('hidden');
+    }
+    function openProviderEdit(name) {
+      document.getElementById('provider-config-panel').classList.remove('hidden');
+      document.getElementById('cfg-provider-name').value = name;
+    }
+    function testProviderApi() {
+      document.getElementById('api-test-status').classList.remove('hidden');
+    }
+    function toggleProviderActive(btn) {
+      const badge = btn.closest('article').querySelector('span.rounded-full');
+      if (btn.textContent.trim() === 'Deactivate' || btn.textContent.trim() === 'Désactiver') {
+        btn.textContent = document.documentElement.lang === 'fr' ? 'Activer' : 'Activate';
+        badge.textContent = document.documentElement.lang === 'fr' ? 'Inactif' : 'Inactive';
+        badge.className = 'px-gutter-sm py-0.5 rounded-full bg-surface-container-high text-outline font-label text-label-sm';
+      } else {
+        btn.textContent = document.documentElement.lang === 'fr' ? 'Désactiver' : 'Deactivate';
+        badge.textContent = 'Live · Active';
+        badge.className = 'px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm';
+      }
+    }
+    function filterCountryMatrix() {
+      const prov = document.getElementById('matrix-provider').value;
+      const q = (document.getElementById('matrix-search').value || '').toLowerCase();
+      document.querySelectorAll('.country-row').forEach(row => {
+        const matchProv = prov === 'all' || (row.dataset.provider || '').includes(prov);
+        const matchQ = !q || (row.dataset.country || '').includes(q);
+        row.classList.toggle('hidden', !(matchProv && matchQ));
+      });
+    }
+
+    const i18n = {
+      en: {
+        nav_dash: "Dashboard", nav_upload: "Upload Product", nav_fin: "Financials", nav_settings: "Providers & Security", nav_store: "View Storefront",
+        page_title: "Payment Providers, Security & Settings",
+        prov_title: "VENDORA PAY — Payment Provider Management",
+        direct_badge: "Direct Merchant Collection · No Wallet",
+        prov_sub: "Owner-owned merchant processors. Secret API keys are encrypted server-side and never exposed in frontend code.",
+        btn_add_prov: "Add Payment Provider",
+        cfg_title: "Configure Payment Provider", cfg_name: "Provider", cfg_mode: "Environment Mode", cfg_endpoint: "API Endpoint",
+        cfg_pub: "Public Key / Client ID", cfg_sec: "Secret Key (Server-Side Vault)", cfg_webhook: "Webhook Secret",
+        cfg_sec_note: "Secret keys are stored encrypted on the server and never sent to the browser.",
+        btn_test_api: "Test API Connection", btn_cancel: "Cancel", btn_save: "Save Provider",
+        country_title: "Country & Payment Method Control",
+        country_sub: "Officially supported countries, currencies, and payment methods per provider. Disabled or unsupported methods are hidden at checkout.",
+        sec_title: "Security & Audit Logs", sys_title: "System Settings"
+      },
+      fr: {
+        nav_dash: "Tableau de bord", nav_upload: "Publier un produit", nav_fin: "Finances", nav_settings: "Fournisseurs & Sécurité", nav_store: "Voir la boutique",
+        page_title: "Fournisseurs de paiement, Sécurité & Paramètres",
+        prov_title: "VENDORA PAY — Gestion des fournisseurs de paiement",
+        direct_badge: "Encaissement marchand direct · Sans portefeuille",
+        prov_sub: "Comptes marchands du propriétaire. Les clés secrètes sont chiffrées côté serveur et jamais exposées au navigateur.",
+        btn_add_prov: "Ajouter un fournisseur",
+        cfg_title: "Configurer un fournisseur", cfg_name: "Fournisseur", cfg_mode: "Mode d'environnement", cfg_endpoint: "Point de terminaison API",
+        cfg_pub: "Clé publique / Client ID", cfg_sec: "Clé secrète (Coffre serveur)", cfg_webhook: "Secret Webhook",
+        cfg_sec_note: "Les clés secrètes restent chiffrées sur le serveur et ne sont jamais envoyées au client.",
+        btn_test_api: "Tester l'API", btn_cancel: "Annuler", btn_save: "Enregistrer",
+        country_title: "Contrôle des pays & moyens de paiement",
+        country_sub: "Pays officiellement pris en charge, devises et moyens de paiement par fournisseur. Les options désactivées sont masquées au paiement.",
+        sec_title: "Journaux de sécurité et d'audit", sys_title: "Paramètres système"
+      }
+    };
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('vendora_lang', lang); } catch(e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      document.getElementById('lang-en').className = lang === 'en'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+      document.getElementById('lang-fr').className = lang === 'fr'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+    }
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('vendora_lang'); } catch(e) {}
+      const initial = (saved === 'fr' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en');
+      setLang(initial);
+    })();
+  </script>
+
+
+</body></html>

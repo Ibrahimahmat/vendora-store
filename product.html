@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product — VENDORA</title>
+  <title>VENDORA</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -123,22 +123,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
-  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Storefront Navigation (Shared Shell) -->
     <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant/50">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-xl">
-          <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
             <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-container">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hexagon</span>
             </span>
             <span class="font-headline text-headline-md tracking-tight text-on-surface">VENDORA</span>
           </a>
           <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
-            <a href="index.html#featured" data-i18n="nav_featured" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Featured</a>
-            <a href="index.html#categories" data-i18n="nav_categories" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Categories</a>
-            <a href="#" data-i18n="nav_software" class="font-label text-label-lg text-primary">Software</a>
+            <a href="/#featured" data-i18n="nav_featured" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Featured</a>
+            <a href="/#categories" data-i18n="nav_categories" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Categories</a>
+            <a href="/#featured" data-i18n="nav_software" class="font-label text-label-lg text-primary">Software</a>
           </nav>
         </div>
 
@@ -147,7 +147,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container">EN</button>
             <button type="button" id="lang-fr" onclick="setLang(&#39;fr&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">FR</button>
           </div>
-          <a href="admin/index.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md">
+          <a href="/admin/login" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface font-label text-label-md">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
             <span data-i18n="nav_admin">Owner Console</span>
           </a>
@@ -158,37 +158,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm font-label text-label-md text-on-surface-variant mb-gutter-lg">
-        <a href="index.html" class="hover:text-primary flex items-center gap-gutter-xs">
+        <a href="/" class="hover:text-primary flex items-center gap-gutter-xs">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
           <span data-i18n="back_store">Catalog</span>
         </a>
         <span aria-hidden="true">/</span>
-        <span id="product-category" data-i18n="product_category">Digital product</span>
-        <span aria-hidden="true">/</span>
-        <span id="breadcrumb-title" class="text-on-surface">Loading product…</span>
+        <span id="bc-cat" class="hidden"></span>
+        <span id="bc-sep" aria-hidden="true" class="hidden">/</span>
+        <span id="bc-title" class="text-on-surface"></span>
       </nav>
 
+      <p id="p-state" class="p-gutter-xl rounded-xl bg-surface-container border border-outline-variant/60 text-center font-body text-body-md text-on-surface-variant"></p>
       <!-- Two-Column Product Detail -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div id="p-grid" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <!-- Left: Image Gallery & Description -->
         <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
           <div class="rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container">
-            <div id="gallery-placeholder" class="w-full aspect-video flex flex-col items-center justify-center gap-3 text-on-surface-variant bg-surface-container-low">
-              <span class="material-symbols-outlined text-5xl" aria-hidden="true">inventory_2</span>
-              <span data-i18n="image_placeholder">Product preview</span>
-            </div>
-            <img id="gallery-main" src="" alt="" class="hidden w-full aspect-video object-cover">
+            <div id="gallery-empty" class="hidden aspect-video flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[48px]" aria-hidden="true">image</span></div>
+            <img id="gallery-main" alt="" class="w-full aspect-video object-cover">
           </div>
 
-          <!-- Dynamic product image thumbnails -->
-          <div id="gallery-thumbnails" class="grid grid-cols-4 gap-gutter-sm"></div>
+          <!-- Thumbnail Strip -->
+          <div id="gallery-thumbs" class="hidden grid grid-cols-4 gap-gutter-sm"></div>
 
           <!-- Product Description & Included Files -->
           <section class="p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant/50 flex flex-col gap-gutter-md">
             <h2 data-i18n="desc_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Overview &amp; Technical Specifications</h2>
-            <p id="product-description" data-i18n="desc_loading" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant leading-relaxed text-pretty">
-              Loading product details…
-            </p>
+            <p id="p-desc" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant leading-relaxed text-pretty whitespace-pre-line"></p>
+
+            <div id="p-files-box" class="hidden border-t border-outline-variant/40 pt-gutter-md">
+              <h3 data-i18n="included_title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-sm">Included in download package</h3>
+              <ul class="grid grid-cols-1 gap-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container border border-outline-variant/40">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">folder_zip</span>
+                  <span id="p-file"></span>
+                </li>
+              </ul>
+            </div>
           </section>
         </div>
 
@@ -197,73 +203,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="p-gutter-lg rounded-xl bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-lg">
             <div>
               <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
-                <span id="product-type" data-design-text-token="label-md" class="font-label text-label-md text-secondary">DIGITAL PRODUCT</span>
-                <span data-i18n="digital_delivery" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success">Digital delivery</span>
+                <span id="p-label" data-design-text-token="label-md" class="font-label text-label-md text-secondary"></span>
+
               </div>
-              <h1 id="product-title" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Loading product…</h1>
+              <h1 id="p-title" data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface"></h1>
             </div>
 
             <!-- Pricing & License Selector -->
             <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 flex items-center justify-between gap-gutter-md">
               <div>
-                <p data-i18n="price_label" class="font-label text-label-md text-on-surface-variant">Product price</p>
-                <p data-i18n="price_sub" class="font-body text-body-sm text-outline">One-time payment</p>
+                <p data-i18n="price_label" class="font-label text-label-md text-on-surface-variant">Single Commercial License</p>
+                <p data-i18n="price_sub" class="font-body text-body-sm text-outline">One-time payment · Lifetime updates</p>
               </div>
-              <div class="text-right"><p id="product-sale-price" class="font-mono text-display-md text-primary tabular-nums">—</p><p id="product-regular-price" class="hidden font-mono text-body-sm text-outline line-through tabular-nums"></p></div>
+              <div class="text-right"><p id="p-old" class="hidden font-mono text-mono-sm text-outline line-through tabular-nums"></p><p id="p-price" class="font-mono text-display-md text-primary tabular-nums"></p></div>
             </div>
 
             <!-- Shareable Direct Product Link -->
             <div class="p-gutter-sm rounded-md bg-surface-container-low border border-outline-variant/50 flex items-center justify-between gap-gutter-sm">
               <div class="min-w-0 flex items-center gap-gutter-xs">
                 <span class="material-symbols-outlined text-[16px] text-primary shrink-0" aria-hidden="true">link</span>
-                <span id="share-url" class="font-mono text-mono-sm text-on-surface-variant truncate">—</span>
+                <span id="share-url" class="font-mono text-mono-sm text-on-surface-variant truncate"></span>
               </div>
-              <button type="button" id="copy-link" class="px-gutter-sm py-1 rounded bg-surface-container-high border border-outline-variant text-primary font-label text-label-sm shrink-0 hover:border-primary transition-colors" data-i18n="copy_link">
-                Copy Link
-              </button>
+              <button type="button" id="copy-link" class="px-gutter-sm py-1 rounded bg-surface-container-high border border-outline-variant text-primary font-label text-label-sm shrink-0"></button>
             </div>
 
-            <!-- Guest checkout: payment integration will be connected in the next phase -->
-            <div class="flex flex-col gap-gutter-md">
-              <label class="flex flex-col gap-gutter-xs">
-                <span data-i18n="email_label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Delivery email (no account required)</span>
-                <div class="relative flex items-center">
-                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none">mail</span>
-                  <input id="customer-email" type="email" autocomplete="email" placeholder="you@example.com" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
-                </div>
-                <span data-i18n="email_hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">No customer account is required.</span>
-              </label>
+            <!-- Guest Checkout Action (No Account Needed) -->
+            <a id="buy-btn" href="/checkout/" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md min-h-[48px] rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart_checkout</span>
+              <span id="buy-label" data-design-text-token="label-lg"></span>
+            </a>
 
-              <button type="button" id="buy-button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md min-h-[48px] rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg opacity-60 cursor-not-allowed">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart_checkout</span>
-                <span data-i18n="buy_btn">Checkout coming soon</span>
-              </button>
-              <p id="product-message" role="status" aria-live="polite" class="hidden font-body text-body-sm text-on-surface-variant"></p>
-            </div>
-
-            <!-- Product metadata -->
+            <!-- Key Metadata -->
             <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-md border-t border-outline-variant/40 font-body text-body-sm">
               <div>
-                <dt data-i18n="meta_size" class="text-outline">File size</dt>
-                <dd id="product-size" class="font-mono text-mono-md text-on-surface tabular-nums">—</dd>
+                <dt data-i18n="meta_size" class="text-outline">Total Archive Size</dt>
+                <dd id="p-size" class="font-mono text-mono-md text-on-surface tabular-nums">—</dd>
               </div>
-              <div>
-                <dt data-i18n="meta_format" class="text-outline">File format</dt>
-                <dd id="product-format" class="font-mono text-mono-md text-on-surface">—</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta_checkout" class="text-outline">Checkout mode</dt>
-                <dd data-i18n="meta_guest" class="text-on-surface">Guest (No Sign-Up)</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta_seller" class="text-outline">Publisher</dt>
-                <dd class="text-on-surface">VENDORA Direct</dd>
-              </div>
-            </dl>
-          </div>
               <div>
                 <dt data-i18n="meta_format" class="text-outline">Delivery Format</dt>
-                <dd class="font-mono text-mono-md text-on-surface">ZIP / RAR / MP4</dd>
+                <dd id="p-format" class="font-mono text-mono-md text-on-surface">—</dd>
               </div>
               <div>
                 <dt data-i18n="meta_checkout" class="text-outline">Checkout Mode</dt>
@@ -287,258 +265,152 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p data-i18n="footer_note" class="font-body text-body-sm text-on-surface-variant">Single-owner digital marketplace. Instant guest checkout with encrypted delivery.</p>
         </div>
         <div class="flex items-center gap-gutter-lg font-label text-label-md text-on-surface-variant">
-          <a href="admin/index.html" data-i18n="nav_admin" class="hover:text-primary">Owner Console</a>
+          <a href="/admin/login" data-i18n="nav_admin" class="hover:text-primary">Owner Console</a>
           <span class="font-mono text-mono-sm text-outline">© 2026 VENDORA</span>
         </div>
       </div>
     </footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const SUPABASE_URL = "https://qpsjyrnhphutezejfoax.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_DsHDDgGo4QZbe1B6fb5BEw_d6fWb21b";
+    function setGallery(src, btn) {
+      document.getElementById('gallery-main').src = src;
+      document.querySelectorAll('.gallery-thumb').forEach(b => {
+        b.classList.remove('border-2', 'border-primary');
+        b.classList.add('border', 'border-outline-variant/60', 'opacity-75');
+      });
+      btn.classList.remove('border', 'border-outline-variant/60', 'opacity-75');
+      btn.classList.add('border-2', 'border-primary');
+    }
 
-    const translations = {
+    const i18n = {
       en: {
-        nav_featured: "Featured", nav_categories: "Categories", nav_software: "Digital products", nav_admin: "Owner Console",
-        back_store: "Catalog", product_category: "Digital product",
-        desc_title: "Overview & Product Details", desc_loading: "Loading product details…",
-        image_placeholder: "Product preview", digital_delivery: "Digital delivery",
-        price_label: "Product price", price_sub: "One-time payment",
-        email_label: "Delivery email (no account required)", email_hint: "No customer account is required.",
-        buy_btn: "Checkout coming soon", copy_link: "Copy Link", copied: "Copied!",
-        meta_size: "File size", meta_format: "File format", meta_checkout: "Checkout mode",
-        meta_guest: "Guest (No Sign-Up)", meta_seller: "Publisher",
-        footer_note: "Your destination for digital products. Simple shopping and secure digital delivery.",
-        loading: "Loading product…", missing_slug: "This product link is incomplete.",
-        not_found: "This product is unavailable or has not been published.",
-        load_error: "We couldn't load this product. Please refresh the page and try again.",
-        no_image: "No preview image available", currency: "XAF"
+        nav_featured: "Featured", nav_categories: "Categories", nav_software: "Software", nav_admin: "Owner Console",
+        back_store: "Catalog", cat_software: "Software & Plugins",
+        desc_title: "Overview & Technical Specifications",
+        included_title: "Included in download package",
+        price_label: "Price", price_sub: "One-time payment · Instant download",
+        email_label: "Delivery email (no account required)", email_hint: "Encrypted download link & invoice sent instantly.",
+        success_title: "Order confirmed — Download ready", success_sub: "Your signed link has been dispatched to your email.",
+        meta_size: "Total Archive Size", meta_format: "Delivery Format", meta_checkout: "Checkout Mode", meta_guest: "Guest (No Sign-Up)", meta_seller: "Publisher",
+        footer_note: "Single-owner digital marketplace. Instant guest checkout with encrypted delivery."
       },
       fr: {
-        nav_featured: "Sélection", nav_categories: "Catégories", nav_software: "Produits numériques", nav_admin: "Console propriétaire",
-        back_store: "Catalogue", product_category: "Produit numérique",
-        desc_title: "Présentation et détails du produit", desc_loading: "Chargement des détails du produit…",
-        image_placeholder: "Aperçu du produit", digital_delivery: "Livraison numérique",
-        price_label: "Prix du produit", price_sub: "Paiement unique",
-        email_label: "E-mail de livraison (sans compte)", email_hint: "Aucun compte client n'est nécessaire.",
-        buy_btn: "Paiement bientôt disponible", copy_link: "Copier le lien", copied: "Copié !",
-        meta_size: "Taille du fichier", meta_format: "Format du fichier", meta_checkout: "Mode d'achat",
-        meta_guest: "Invité (sans inscription)", meta_seller: "Éditeur",
-        footer_note: "Votre destination pour les produits numériques. Achat simple et livraison numérique sécurisée.",
-        loading: "Chargement du produit…", missing_slug: "Le lien de ce produit est incomplet.",
-        not_found: "Ce produit est indisponible ou n'a pas été publié.",
-        load_error: "Impossible de charger ce produit. Actualisez la page et réessayez.",
-        no_image: "Aucune image d'aperçu disponible", currency: "XAF"
+        nav_featured: "Sélection", nav_categories: "Catégories", nav_software: "Logiciels", nav_admin: "Console Propriétaire",
+        back_store: "Catalogue", cat_software: "Logiciels & Plugins",
+        desc_title: "Présentation et spécifications techniques",
+        included_title: "Inclus dans le téléchargement",
+        price_label: "Prix", price_sub: "Paiement unique · Téléchargement immédiat",
+        email_label: "E-mail de livraison (sans compte)", email_hint: "Lien de téléchargement chiffré et facture envoyés immédiatement.",
+        success_title: "Commande confirmée — Téléchargement prêt", success_sub: "Votre lien sécurisé a été envoyé à votre adresse e-mail.",
+        meta_size: "Taille totale", meta_format: "Format de livraison", meta_checkout: "Mode d'achat", meta_guest: "Invité (Sans inscription)", meta_seller: "Éditeur",
+        footer_note: "Boutique numérique propriétaire unique. Paiement invité instantané et livraison chiffrée."
       }
     };
 
-    let currentLang = "en";
-    let currentProduct = null;
-
-    function getLanguage() {
-      let saved = null;
-      try {
-        saved = localStorage.getItem("vendora_language") || localStorage.getItem("vendora_lang");
-      } catch (e) {}
-      return saved === "fr" || saved === "en"
-        ? saved
-        : ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
-    }
-
     function setLang(lang) {
-      currentLang = lang === "fr" ? "fr" : "en";
-      document.documentElement.lang = currentLang;
-      try {
-        localStorage.setItem("vendora_language", currentLang);
-        localStorage.setItem("vendora_lang", currentLang);
-      } catch (e) {}
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('vendora_lang', lang); } catch(e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
       });
-
-      const activeClass = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container";
-      const inactiveClass = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
-      document.getElementById("lang-en").className = currentLang === "en" ? activeClass : inactiveClass;
-      document.getElementById("lang-fr").className = currentLang === "fr" ? activeClass : inactiveClass;
-
-      if (currentProduct) renderProduct(currentProduct);
+      if (window.VND_PAGE) window.VND_PAGE.render();
+      document.getElementById('lang-en').className = lang === 'en'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+      document.getElementById('lang-fr').className = lang === 'fr'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
     }
-
-    function showMessage(message, isError = false) {
-      const el = document.getElementById("product-message");
-      el.textContent = message;
-      el.classList.remove("hidden");
-      el.classList.toggle("text-error", isError);
-    }
-
-    function formatMoney(value, currency) {
-      const amount = Number(value);
-      if (!Number.isFinite(amount)) return "—";
-      try {
-        return new Intl.NumberFormat(currentLang === "fr" ? "fr-FR" : "en-US", {
-          style: "currency",
-          currency: currency || "XAF",
-          maximumFractionDigits: 0
-        }).format(amount);
-      } catch (e) {
-        return `${amount.toLocaleString(currentLang === "fr" ? "fr-FR" : "en-US")} ${currency || "XAF"}`;
-      }
-    }
-
-    function formatBytes(bytes) {
-      const value = Number(bytes);
-      if (!Number.isFinite(value) || value <= 0) return "—";
-      const units = ["B", "KB", "MB", "GB", "TB"];
-      let size = value, index = 0;
-      while (size >= 1024 && index < units.length - 1) {
-        size /= 1024;
-        index++;
-      }
-      return `${size.toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
-    }
-
-    function safeText(value, fallback = "") {
-      return typeof value === "string" && value.trim() ? value.trim() : fallback;
-    }
-
-    function getGalleryImages(product) {
-      const images = [];
-      if (product.image_url) images.push(product.image_url);
-      if (Array.isArray(product.gallery)) {
-        product.gallery.forEach(item => {
-          const url = typeof item === "string" ? item : (item && (item.url || item.image_url));
-          if (typeof url === "string" && url.trim() && !images.includes(url)) images.push(url);
-        });
-      }
-      return images.slice(0, 4);
-    }
-
-    function setGallery(src, button) {
-      const main = document.getElementById("gallery-main");
-      main.src = src;
-      main.classList.remove("hidden");
-      document.getElementById("gallery-placeholder").classList.add("hidden");
-      document.querySelectorAll(".gallery-thumb").forEach(item => {
-        item.classList.remove("border-2", "border-primary");
-        item.classList.add("border", "border-outline-variant/60", "opacity-75");
-      });
-      if (button) {
-        button.classList.remove("border", "border-outline-variant/60", "opacity-75");
-        button.classList.add("border-2", "border-primary");
-      }
-    }
-
-    function renderProduct(product) {
-      currentProduct = product;
-      const title = safeText(product.title, "VENDORA");
-      const description = safeText(product.description, safeText(product.short_description, ""));
-      const currency = safeText(product.currency, "XAF");
-      const regular = Number(product.regular_price);
-      const sale = product.sale_price !== null && product.sale_price !== undefined && Number(product.sale_price) > 0
-        ? Number(product.sale_price) : null;
-      const finalPrice = sale !== null && Number.isFinite(sale) && sale < regular ? sale : regular;
-
-      document.title = `${title} — VENDORA`;
-      document.getElementById("product-title").textContent = title;
-      document.getElementById("breadcrumb-title").textContent = title;
-      document.getElementById("product-description").textContent = description || (currentLang === "fr" ? "Aucune description disponible." : "No description available.");
-      document.getElementById("product-sale-price").textContent = formatMoney(finalPrice, currency);
-
-      const regularEl = document.getElementById("product-regular-price");
-      if (sale !== null && Number.isFinite(regular) && sale < regular) {
-        regularEl.textContent = formatMoney(regular, currency);
-        regularEl.classList.remove("hidden");
-      } else {
-        regularEl.classList.add("hidden");
-      }
-
-      const shareUrl = window.location.href;
-      document.getElementById("share-url").textContent = shareUrl;
-      document.getElementById("product-size").textContent = formatBytes(product.file_size_bytes);
-      const fileName = safeText(product.file_name, "");
-      const extension = fileName.includes(".") ? fileName.split(".").pop().toUpperCase() : "—";
-      document.getElementById("product-format").textContent = extension;
-
-      const images = getGalleryImages(product);
-      const thumbs = document.getElementById("gallery-thumbnails");
-      thumbs.innerHTML = "";
-      if (images.length) {
-        setGallery(images[0], null);
-        document.getElementById("gallery-main").alt = title;
-        images.forEach((src, index) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = index === 0
-            ? "gallery-thumb rounded-md overflow-hidden border-2 border-primary bg-surface-container"
-            : "gallery-thumb rounded-md overflow-hidden border border-outline-variant/60 bg-surface-container opacity-75 hover:opacity-100 transition-opacity";
-          button.setAttribute("aria-label", `${currentLang === "fr" ? "Afficher l'image" : "Show image"} ${index + 1}`);
-          const img = document.createElement("img");
-          img.src = src;
-          img.alt = `${title} ${index + 1}`;
-          img.loading = "lazy";
-          img.className = "w-full aspect-video object-cover";
-          button.appendChild(img);
-          button.addEventListener("click", () => setGallery(src, button));
-          thumbs.appendChild(button);
-        });
-      } else {
-        document.getElementById("gallery-main").classList.add("hidden");
-        document.getElementById("gallery-placeholder").classList.remove("hidden");
-        document.getElementById("gallery-placeholder").querySelector("span:last-child").textContent = translations[currentLang].no_image;
-      }
-    }
-
-    async function loadProduct() {
-      const slug = new URLSearchParams(window.location.search).get("slug");
-      if (!slug) {
-        showMessage(translations[currentLang].missing_slug, true);
-        document.getElementById("product-title").textContent = translations[currentLang].not_found;
-        return;
-      }
-
-      if (!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        showMessage(translations[currentLang].load_error, true);
-        return;
-      }
-
-      try {
-        const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        const { data, error } = await client
-          .from("products")
-          .select("id,title,slug,short_description,description,image_url,gallery,regular_price,sale_price,currency,file_name,file_size_bytes,is_published")
-          .eq("slug", slug)
-          .eq("is_published", true)
-          .maybeSingle();
-
-        if (error) throw error;
-        if (!data) {
-          document.getElementById("product-title").textContent = translations[currentLang].not_found;
-          showMessage(translations[currentLang].not_found, true);
-          return;
-        }
-        renderProduct(data);
-      } catch (error) {
-        console.error("VENDORA product load error:", error);
-        showMessage(translations[currentLang].load_error, true);
-      }
-    }
-
-    document.getElementById("copy-link").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        document.getElementById("copy-link").textContent = translations[currentLang].copied;
-      } catch (e) {
-        showMessage(window.location.href);
-      }
-    });
-
-    setLang(getLanguage());
-    loadProduct();
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('vendora_lang'); } catch(e) {}
+      const initial = (saved === 'fr' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en');
+      setLang(initial);
+    })();
   </script>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/vendora-api.js"></script>
+  <script>
+    (function () {
+      const V = window.VND, $ = id => document.getElementById(id);
+      let product = null, state = 'loading', imgs = [];
+      const T = {
+        en: { loading: 'Loading product…', notfound: 'This product is not available.', error: 'This page is unavailable right now. Please try again later.', buy: 'Purchase & Download', copy: 'Copy Link', copied: 'Copied!', cat: 'Software & Plugins' },
+        fr: { loading: 'Chargement du produit…', notfound: "Ce produit n'est pas disponible.", error: 'Cette page est indisponible pour le moment. Réessayez plus tard.', buy: 'Acheter et Télécharger', copy: 'Copier le lien', copied: 'Copié !' }
+      };
+      const t = () => T[V.lang()];
+
+      function setGalleryImg(src, btn) {
+        $('gallery-main').src = src;
+        document.querySelectorAll('.gallery-thumb').forEach(b => { b.classList.remove('border-2', 'border-primary'); b.classList.add('border', 'border-outline-variant/60', 'opacity-75'); });
+        if (btn) { btn.classList.remove('border', 'border-outline-variant/60', 'opacity-75'); btn.classList.add('border-2', 'border-primary'); }
+      }
+
+      function render() {
+        const stateBox = $('p-state'), grid = $('p-grid');
+        if (state !== 'ok' || !product) {
+          grid.classList.add('hidden'); stateBox.classList.remove('hidden');
+          stateBox.textContent = state === 'loading' ? t().loading : state === 'error' ? t().error : t().notfound;
+          return;
+        }
+        const p = product;
+        stateBox.classList.add('hidden'); grid.classList.remove('hidden');
+        document.title = p.title + ' — VENDORA';
+        $('bc-title').textContent = p.title;
+        const cl = V.catLabel(p.category);
+        $('bc-cat').textContent = cl; $('bc-cat').classList.toggle('hidden', !cl); $('bc-sep').classList.toggle('hidden', !cl);
+        $('p-label').textContent = [cl, V.ext(p.file_name)].filter(Boolean).join(' · ').toUpperCase();
+        $('p-title').textContent = p.title;
+        $('p-desc').textContent = p.description || p.short_description || '';
+        // prix
+        const price = V.money(V.unitPrice(p), p.currency);
+        $('p-price').textContent = price;
+        const old = $('p-old');
+        if (p.sale_price != null) { old.textContent = V.money(Number(p.regular_price), p.currency); old.classList.remove('hidden'); } else old.classList.add('hidden');
+        // achat + partage
+        $('buy-btn').href = '/checkout/?p=' + encodeURIComponent(p.slug);
+        $('buy-label').textContent = t().buy + ' — ' + price;
+        const share = location.origin + '/p/' + encodeURIComponent(p.slug);
+        $('share-url').textContent = share;
+        const cp = $('copy-link'); cp.textContent = t().copy;
+        cp.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(share).then(() => { cp.textContent = t().copied; setTimeout(() => cp.textContent = t().copy, 1800); }); };
+        // fichier
+        const sz = V.size(p.file_size_bytes);
+        $('p-size').textContent = sz || '—';
+        $('p-format').textContent = V.ext(p.file_name) || '—';
+        $('p-file').textContent = p.file_name ? p.file_name + (sz ? ' (' + sz + ')' : '') : '';
+        $('p-files-box').classList.toggle('hidden', !p.file_name);
+        // galerie (une seule fois)
+        if (!imgs.length) {
+          const gal = Array.isArray(p.gallery) ? p.gallery : [];
+          imgs = [p.image_url].concat(gal).map(V.imageUrl).filter(Boolean).filter((u, i, a) => a.indexOf(u) === i);
+          const main = $('gallery-main'), empty = $('gallery-empty'), thumbs = $('gallery-thumbs');
+          if (!imgs.length) { main.classList.add('hidden'); empty.classList.remove('hidden'); }
+          else {
+            main.classList.remove('hidden'); empty.classList.add('hidden'); main.src = imgs[0]; main.alt = p.title;
+            if (imgs.length > 1) {
+              thumbs.classList.remove('hidden'); thumbs.innerHTML = '';
+              imgs.forEach((u, i) => {
+                const b = document.createElement('button'); b.type = 'button';
+                b.className = 'gallery-thumb rounded-md overflow-hidden bg-surface-container ' + (i === 0 ? 'border-2 border-primary' : 'border border-outline-variant/60 opacity-75 hover:opacity-100 transition-opacity');
+                const im = document.createElement('img'); im.src = u; im.alt = ''; im.className = 'w-full h-full object-cover aspect-video'; b.appendChild(im);
+                b.addEventListener('click', () => setGalleryImg(u, b)); thumbs.appendChild(b);
+              });
+            }
+          }
+        }
+      }
+      window.VND_PAGE = { render };
+
+      render();
+      const slug = V.slugFromUrl();
+      if (!slug) { state = 'notfound'; render(); }
+      else V.getProduct(slug).then(r => { product = r.data; state = r.error ? 'error' : (r.data ? 'ok' : 'notfound'); render(); });
+    })();
+  </script>
 
 </body></html>

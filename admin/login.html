@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Sign In — VENDORA Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#2170E4',
+        'on-primary-container': '#FEFCFF',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'tertiary-container': '#964900',
+        'on-tertiary-container': '#FFEDE4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#2A3040',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#151B2B',
+        'inverse-primary': '#005AC2',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-surface-container-lowest via-surface to-surface-container-low p-gutter-md md:p-page-margin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="absolute inset-0 bg-gradient-to-tr from-primary-container/10 via-transparent to-secondary-container/15 pointer-events-none"></div>
+
+    <!-- Top Minimal Bar -->
+    <header class="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between py-gutter-sm gap-gutter-sm">
+      <a href="/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-i18n="back_store">Return to Storefront</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <div class="inline-flex items-center p-1 rounded bg-surface-container border border-outline-variant/60" role="group" aria-label="Language selector">
+          <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container">EN</button>
+          <button type="button" id="lang-fr" onclick="setLang(&#39;fr&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">FR</button>
+        </div>
+        <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant/60 font-mono text-mono-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">shield_lock</span>
+          <span data-i18n="portal_badge">Private Owner Portal</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="relative z-10 w-full max-w-md mx-auto my-auto py-gutter-xl">
+      <div class="p-gutter-xl rounded-xl bg-surface-container border border-outline-variant/60 shadow-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <div class="w-12 h-12 rounded-md bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">hexagon</span>
+          </div>
+          <h1 data-i18n="title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">VENDORA Owner Console</h1>
+          <p data-i18n="subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Restricted to the store administrator. Manage digital releases, orders, and revenue telemetry.
+          </p>
+        </div>
+
+        <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-i18n="email_label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Administrator Email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none">admin_panel_settings</span>
+              <input id="admin-email" name="email" type="email" required autocomplete="username" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-i18n="pass_label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+              <span data-i18n="twofa_note" class="font-label text-label-sm text-outline"></span>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none">key</span>
+              <input id="admin-password" name="password" type="password" required autocomplete="current-password" class="w-full min-h-[44px] pl-10 pr-10 py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              <button type="button" onclick="const p=document.getElementById(&#39;admin-password&#39;); p.type=p.type===&#39;password&#39;?&#39;text&#39;:&#39;password&#39;;" aria-label="Toggle password visibility" class="absolute right-3 text-outline hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+            <span data-i18n="btn_signin" data-design-text-token="label-lg">Sign In to Console</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+          <p id="login-error" role="alert" class="hidden font-body text-body-sm text-error"></p>
+        </form>
+
+        <div class="pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between font-mono text-mono-sm text-outline">
+          <span data-i18n="tls_note">TLS 1.3 · Single-Owner</span>
+          <span>v2.4.0</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="relative z-10 text-center py-gutter-sm">
+      <p data-i18n="footer_note" class="font-body text-body-sm text-outline">No external seller accounts exist on this platform.</p>
+    </footer>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        back_store: "Return to Storefront", portal_badge: "Private Owner Portal",
+        title: "VENDORA Owner Console",
+        subtitle: "Restricted to the store administrator. Manage digital releases, orders, and revenue telemetry.",
+        email_label: "Administrator Email", pass_label: "Password", twofa_note: "",
+        btn_signin: "Sign In to Console", err_creds: "Invalid email or password.", err_owner: "This account is not authorized.", err_cfg: "Console not configured yet.", err_net: "Connection problem. Try again.", tls_note: "TLS 1.3 · Single-Owner",
+        footer_note: "No external seller accounts exist on this platform."
+      },
+      fr: {
+        back_store: "Retour à la boutique", portal_badge: "Portail Propriétaire Privé",
+        title: "Console Propriétaire VENDORA",
+        subtitle: "Accès réservé à l'administrateur. Gérez vos produits numériques, commandes et revenus.",
+        email_label: "E-mail administrateur", pass_label: "Mot de passe", twofa_note: "",
+        btn_signin: "Se connecter à la console", err_creds: "E-mail ou mot de passe incorrect.", err_owner: "Ce compte n'est pas autorisé.", err_cfg: "Console pas encore configurée.", err_net: "Problème de connexion. Réessayez.", tls_note: "TLS 1.3 · Propriétaire unique",
+        footer_note: "Aucun compte vendeur externe n'existe sur cette plateforme."
+      }
+    };
+    function setLang(lang) {
+      try { localStorage.setItem('vendora_lang', lang); } catch(e) {}
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      document.getElementById('lang-en').className = lang === 'en'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+      document.getElementById('lang-fr').className = lang === 'fr'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+    }
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('vendora_lang'); } catch(e) {}
+      const initial = saved || (navigator.language && navigator.language.startsWith('fr') ? 'fr' : 'en');
+      if (initial === 'fr') setLang('fr');
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/js/config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.VENDORA_CONFIG || {};
+      const form = document.getElementById('login-form');
+      const errBox = document.getElementById('login-error');
+      const btn = form.querySelector('button[type="submit"]');
+      const lang = () => document.documentElement.lang === 'fr' ? 'fr' : 'en';
+      const show = k => { errBox.textContent = i18n[lang()][k]; errBox.classList.remove('hidden'); };
+      const configured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && !/COLLER_ICI/.test(cfg.SUPABASE_ANON_KEY);
+      const sb = configured ? supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+
+      // Déjà connecté en tant que propriétaire ? -> console
+      if (sb) sb.auth.getSession().then(async ({ data }) => {
+        if (data.session) { const r = await sb.rpc('is_owner'); if (r.data === true) location.replace('/admin/'); }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.classList.add('hidden');
+        if (!sb) return show('err_cfg');
+        const email = document.getElementById('admin-email').value.trim();
+        const password = document.getElementById('admin-password').value;
+        if (!email || !password) return show('err_creds');
+        btn.disabled = true;
+        try {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) { btn.disabled = false; return show('err_creds'); }
+          const { data: isOwner, error: rpcErr } = await sb.rpc('is_owner');
+          if (rpcErr || isOwner !== true) { await sb.auth.signOut(); btn.disabled = false; return show('err_owner'); }
+          location.replace('/admin/');
+        } catch (_) { btn.disabled = false; show('err_net'); }
+      });
+    })();
+  </script>
+
+</body></html>

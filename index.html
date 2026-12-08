@@ -1,956 +1,590 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101126">
-  <meta name="description" content="Discover software, games, ebooks, courses and digital products at VENDORA.">
-  <title>VENDORA — Your Digital World</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #0c0d1b;
-      --surface: #14162a;
-      --surface-2: #1b1e35;
-      --text: #f6f5ff;
-      --muted: #a4a6bd;
-      --purple: #8b6cff;
-      --cyan: #54d6e8;
-      --border: rgba(255,255,255,.09);
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      background: var(--bg);
-      font-family: "DM Sans", sans-serif;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-
-    .container {
-      width: min(1180px, 92%);
-      margin: auto;
-    }
-
-    .announcement {
-      padding: 9px 15px;
-      text-align: center;
-      font-size: 12px;
-      color: #e7e4ff;
-      background: linear-gradient(90deg, #5140a5, #293c78);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(12,13,27,.88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .logo {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-    }
-
-    .logo span { color: var(--purple); }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    nav a {
-      color: #c6c6d8;
-      font-size: 14px;
-      transition: color .2s;
-    }
-
-    nav a:hover { color: white; }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .language {
-      color: white;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      cursor: pointer;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 105px 0 95px;
-      background:
-        radial-gradient(ellipse at 80% 30%, rgba(111,77,255,.28), transparent 38%),
-        radial-gradient(ellipse at 15% 80%, rgba(49,174,207,.13), transparent 35%),
-        #101126;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      right: -100px;
-      bottom: -210px;
-      border: 1px solid rgba(139,108,255,.25);
-      border-radius: 50%;
-      box-shadow: 0 0 0 45px rgba(139,108,255,.035),
-                  0 0 0 90px rgba(139,108,255,.025);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: #c9bbff;
-      background: rgba(139,108,255,.12);
-      border: 1px solid rgba(139,108,255,.3);
-      border-radius: 30px;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .7px;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      background: var(--cyan);
-      border-radius: 50%;
-    }
-
-    h1, h2, h3 {
-      font-family: "Space Grotesk", sans-serif;
-    }
-
-    .hero h1 {
-      max-width: 720px;
-      font-size: clamp(43px, 7vw, 76px);
-      line-height: 1.06;
-      letter-spacing: -2.8px;
-      margin: 25px 0 20px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #a991ff, #55d9e8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 590px;
-      color: #b9bad0;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .primary-button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-top: 24px;
-      padding: 15px 23px;
-      color: white;
-      font-weight: 700;
-      border-radius: 11px;
-      background: linear-gradient(110deg, #7656ef, #5948c8);
-      box-shadow: 0 10px 30px rgba(104,79,223,.25);
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .primary-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 35px rgba(104,79,223,.35);
-    }
-
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-top: 35px;
-      color: #b5b6ca;
-      font-size: 13px;
-    }
-
-    .trust-row span::before {
-      content: "✓";
-      color: var(--cyan);
-      margin-right: 8px;
-      font-weight: 800;
-    }
-
-    main { padding: 75px 0; }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 27px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(26px, 4vw, 36px);
-      margin: 0 0 9px;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .category {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      min-height: 105px;
-      padding: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      transition: transform .2s, border-color .2s;
-    }
-
-    .category:hover {
-      transform: translateY(-4px);
-      border-color: rgba(139,108,255,.55);
-    }
-
-    .category-icon {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-      font-size: 25px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #282347, #1b3041);
-    }
-
-    .category h3 {
-      font-size: 16px;
-      margin: 0 0 5px;
-    }
-
-    .category p {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 0;
-    }
-
-    .products-section { margin-top: 85px; }
-
-    .search {
-      width: min(330px, 100%);
-      padding: 13px 15px;
-      color: white;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      outline: none;
-      border-radius: 11px;
-    }
-
-    .search:focus { border-color: var(--purple); }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .product-card {
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      transition: transform .2s, border-color .2s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(139,108,255,.45);
-    }
-
-    .product-image {
-      height: 190px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: linear-gradient(135deg, #29254b, #183344);
-      color: #c5baff;
-      font-size: 42px;
-    }
-
-    .product-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .product-info { padding: 20px; }
-
-    .product-label {
-      color: #b5a3ff;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .8px;
-      font-weight: 800;
-    }
-
-    .product-info h3 {
-      font-size: 19px;
-      margin: 10px 0;
-    }
-
-    .product-description {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-      min-height: 42px;
-    }
-
-    .product-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .product-price {
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .product-link {
-      padding: 10px 13px;
-      border-radius: 9px;
-      color: white;
-      background: #5140a5;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 55px 20px;
-      background: var(--surface);
-      border: 1px dashed rgba(255,255,255,.16);
-      border-radius: var(--radius);
-    }
-
-    .empty-state .empty-icon { font-size: 38px; }
-
-    .empty-state h3 { margin-bottom: 8px; }
-
-    .empty-state p {
-      max-width: 460px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .benefits {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 85px;
-    }
-
-    .benefit {
-      padding: 25px;
-      background: linear-gradient(145deg, #17192e, #121628);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    .benefit-icon { font-size: 25px; }
-
-    .benefit h3 { font-size: 17px; }
-
-    .benefit p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    footer {
-      padding: 45px 0 25px;
-      border-top: 1px solid var(--border);
-      background: #090a15;
-    }
-
-    .footer-main {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 30px;
-      padding-bottom: 30px;
-    }
-
-    .footer-description {
-      max-width: 350px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      color: #c5c5d5;
-      font-size: 13px;
-    }
-
-    .copyright {
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      color: #777991;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    @media (max-width: 800px) {
-      .categories, .products, .benefits {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      nav { gap: 15px; }
-    }
-
-    @media (max-width: 560px) {
-      .navbar { min-height: 68px; }
-      .logo { font-size: 23px; }
-      nav { display: none; }
-      .hero { padding: 75px 0; }
-      .hero h1 { letter-spacing: -1.5px; }
-      .section-heading {
-        align-items: stretch;
-        flex-direction: column;
-      }
-      .search { width: 100%; }
-      .categories, .products, .benefits {
-        grid-template-columns: 1fr;
-      }
-      main { padding: 55px 0; }
-      .products-section, .benefits { margin-top: 65px; }
-    }
-  </style>
+  <title>VENDORA — International Digital Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#2170E4',
+        'on-primary-container': '#FEFCFF',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'tertiary-container': '#964900',
+        'on-tertiary-container': '#FFEDE4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#2A3040',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#151B2B',
+        'inverse-primary': '#005AC2',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<body>
+    <!-- Top Storefront Navigation -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="/" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hexagon</span>
+            </span>
+            <span class="font-headline text-headline-md tracking-tight text-on-surface" data-design-text-token="headline-md">VENDORA</span>
+          </a>
 
-  <div class="announcement" data-i18n="announcement">
-    Discover digital products. Simple shopping, secure delivery.
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="#featured" data-i18n="nav_featured" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Featured</a>
+            <a href="#categories" data-i18n="nav_categories" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Categories</a>
+            <a href="/#featured" data-i18n="nav_software" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Software</a>
+            <a href="#featured" data-i18n="nav_games" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Games</a>
+            <a href="#featured" data-i18n="nav_videos" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Video &amp; Assets</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Language Switcher EN / FR -->
+          <div class="inline-flex items-center p-1 rounded bg-surface-container border border-outline-variant/60" role="group" aria-label="Language selector">
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container transition-colors duration-state-change">EN</button>
+            <button type="button" id="lang-fr" onclick="setLang(&#39;fr&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">FR</button>
+          </div>
+
+          <a href="/admin/login" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline-variant/60 text-on-surface-variant hover:text-on-surface hover:border-primary/50 font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+            <span data-i18n="nav_admin">Owner Console</span>
+          </a>
+
+          <button type="button" id="mobile-menu-btn" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle navigation" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden md:hidden border-t border-outline-variant/50 bg-surface-container-low px-gutter-md py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm">
+          <a href="#featured" data-i18n="nav_featured" class="py-gutter-xs font-label text-label-lg text-on-surface">Featured</a>
+          <a href="#categories" data-i18n="nav_categories" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Categories</a>
+          <a href="/#featured" data-i18n="nav_software" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">Software</a>
+          <a href="/admin/login" data-i18n="nav_admin" class="py-gutter-xs font-label text-label-lg text-primary">Owner Console</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden border-b border-outline-variant/40 bg-gradient-to-b from-surface-container-low via-surface to-surface">
+        <div class="absolute inset-0 bg-gradient-to-tr from-primary-container/10 via-transparent to-secondary-container/15 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section lg:py-section-lg relative">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant/60">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span data-i18n="hero_badge" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Direct-from-creator · No account required</span>
+              </div>
+
+              <h1 data-i18n="hero_title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                Curated software, games, and digital craft — ready to download.
+              </h1>
+
+              <p data-i18n="hero_subtitle" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Every release on VENDORA is built, verified, and delivered directly by our studio. Pay once as a guest and get instant, DRM-free access to installers, archives, and source files.
+              </p>
+
+              <!-- Search Bar -->
+              <div class="flex flex-col sm:flex-row gap-gutter-sm max-w-xl">
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex-1 flex items-center">
+                  <span class="sr-only" data-i18n="search_label">Search digital products</span>
+                  <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-outline absolute left-3 pointer-events-none">search</span>
+                  <input id="catalog-search" type="search" oninput="filterProducts()" placeholder="Search software, games, ZIP archives, video..." class="w-full min-h-[48px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                </label>
+                <a href="#featured" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change shrink-0">
+                  <span data-i18n="hero_cta" data-design-text-token="label-lg">Explore Catalog</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <!-- Trust Strip -->
+              <div class="grid grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-outline-variant/40 max-w-lg">
+                <div>
+                  <p id="stat-count" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">0</p>
+                  <p data-i18n="stat_releases" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Verified releases</p>
+                </div>
+                <div>
+                  <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">0s</p>
+                  <p data-i18n="stat_signup" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Account friction</p>
+                </div>
+                <div>
+                  <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">EN / FR</p>
+                  <p data-i18n="stat_bilingual" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Global support</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="relative rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container shadow-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZBqKZM9R7h5KXINeLEBvq9469vuVI4vQbwtcavF_-X40Vp2jGbUVOQ03tm39hP0vKolYgkL8nVHifYDkfJGGiwLTF1zwSAxULXHZOKVkRV3Qzq86IwHHXNuFLxAcxBLwKyCLOdlxB6grK2ijj-XdLWPxK5Fo1hrew5Cetm_Sp2LZ9LMfcvBHWVgLRpSnTfwssJoxZKcncBhWvmsR9aXw7JqgAv8SgHyh9eW4pq4fcmm1CFQ6jew" alt="VENDORA flagship digital products showcase" class="w-full aspect-video object-cover">
+                <div class="p-gutter-md bg-surface-container-low/95 border-t border-outline-variant/50 flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container/20 text-primary">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                    </span>
+                    <div>
+                      <p id="hero-card-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface"></p>
+                      <p id="hero-card-sub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ZIP Archive · 1.2 GB · Instant Guest Checkout</p>
+                    </div>
+                  </div>
+                  <a id="hero-card-link" href="/product" data-i18n="hero_card_btn" class="font-label text-label-md text-primary hover:underline shrink-0">Inspect →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section id="categories" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 data-i18n="cat_heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Browse by format &amp; category</h2>
+            <p data-i18n="cat_sub" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Filter the catalog by software, playable builds, video courses, or compressed asset archives.</p>
+          </div>
+          <button type="button" onclick="filterByCategory(&#39;all&#39;)" data-i18n="cat_all" class="self-start sm:self-auto font-label text-label-md text-primary hover:underline">Show all releases</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <button type="button" onclick="filterByCategory(&#39;software&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 hover:bg-surface-container hover:border-primary/60 transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container/20 text-primary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">terminal</span>
+            </span>
+            <div>
+              <h3 data-i18n="cat_software" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Software &amp; Plugins</h3>
+              <p data-i18n="cat_software_sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">macOS, Windows &amp; Linux installers</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="filterByCategory(&#39;games&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 hover:bg-surface-container hover:border-primary/60 transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-secondary-container/30 text-secondary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sports_esports</span>
+            </span>
+            <div>
+              <h3 data-i18n="cat_games" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Indie Games &amp; Builds</h3>
+              <p data-i18n="cat_games_sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">DRM-free ZIP &amp; RAR packages</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="filterByCategory(&#39;video&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 hover:bg-surface-container hover:border-primary/60 transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-tertiary-container/30 text-tertiary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">movie</span>
+            </span>
+            <div>
+              <h3 data-i18n="cat_video" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">4K Video &amp; Courses</h3>
+              <p data-i18n="cat_video_sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">MP4 masterclasses &amp; project folders</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="filterByCategory(&#39;ui&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 hover:bg-surface-container hover:border-primary/60 transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container/20 text-primary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers</span>
+            </span>
+            <div>
+              <h3 data-i18n="cat_ui" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">UI Kits &amp; Code</h3>
+              <p data-i18n="cat_ui_sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Figma, Tailwind &amp; React folders</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="filterByCategory(&#39;archives&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 hover:bg-surface-container hover:border-primary/60 transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-secondary-container/30 text-secondary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">folder_zip</span>
+            </span>
+            <div>
+              <h3 data-i18n="cat_archives" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ZIP &amp; RAR Bundles</h3>
+              <p data-i18n="cat_archives_sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Multi-file studio collections</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="filterByCategory(&#39;audio&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="text-left flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/50 hover:bg-surface-container hover:border-primary/60 transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-success-container/40 text-success shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">graphic_eq</span>
+            </span>
+            <div>
+              <h3 data-i18n="cat_audio" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Audio &amp; DSP</h3>
+              <p data-i18n="cat_audio_sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">VST3 instruments &amp; WAV stems</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Featured Products Grid -->
+      <section id="featured" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 data-i18n="feat_heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Featured releases</h2>
+            <p data-i18n="feat_sub" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Instant encrypted download links delivered immediately after guest checkout.</p>
+          </div>
+          <span id="product-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums"></span>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <p id="catalog-state" class="md:col-span-2 font-body text-body-md text-on-surface-variant"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Storefront Footer -->
+    <footer class="border-t border-outline-variant/50 bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-headline text-title-lg text-on-surface">VENDORA</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Direct Studio Store</span>
+          </div>
+          <p data-i18n="footer_note" class="font-body text-body-sm text-on-surface-variant">Single-owner digital marketplace. Instant guest checkout with encrypted delivery.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-md text-on-surface-variant">
+          <a href="/support/" data-i18n="footer_licensing" class="hover:text-on-surface transition-colors">Support &amp; Legal</a>
+          <a href="/admin/login" data-i18n="nav_admin" class="hover:text-primary transition-colors">Owner Console</a>
+          <span class="font-mono text-mono-sm text-outline">© 2026 VENDORA</span>
+        </div>
+      </div>
+    </footer>
   </div>
 
-  <header>
-    <div class="container navbar">
-      <a class="logo" href="#">VEN<span>DORA</span></a>
-
-      <nav>
-        <a href="#categories" data-i18n="navCategories">Categories</a>
-        <a href="#products" data-i18n="navProducts">Products</a>
-        <a href="#about" data-i18n="navAbout">Why VENDORA</a>
-      </nav>
-
-      <div class="nav-actions">
-        <select class="language" id="languageSelect" aria-label="Choose language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
-        </select>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container hero-content">
-      <span class="eyebrow" data-i18n="eyebrow">YOUR DIGITAL DESTINATION</span>
-
-      <h1>
-        <span data-i18n="heroTitle">Discover your</span>
-        <span class="gradient-text" data-i18n="heroHighlight">Digital World.</span>
-      </h1>
-
-      <p data-i18n="heroDescription">
-        Explore software, games, ebooks, video courses and digital resources.
-        Find what you need, pay securely and download with ease.
-      </p>
-
-      <a class="primary-button" href="#products">
-        <span data-i18n="heroButton">Explore the collection</span>
-        <span aria-hidden="true">→</span>
-      </a>
-
-      <div class="trust-row">
-        <span data-i18n="trust1">Secure payment verification</span>
-        <span data-i18n="trust2">Digital delivery</span>
-        <span data-i18n="trust3">No customer account required</span>
-      </div>
-    </div>
-  </section>
-
-  <main class="container">
-
-    <section id="categories">
-      <div class="section-heading">
-        <div>
-          <h2 data-i18n="categoriesTitle">Explore categories</h2>
-          <p data-i18n="categoriesDescription">Discover the digital content you're looking for.</p>
-        </div>
-      </div>
-
-      <div class="categories">
-        <div class="category">
-          <div class="category-icon">💻</div>
-          <div>
-            <h3 data-i18n="software">Software</h3>
-            <p data-i18n="softwareDescription">Applications and digital tools</p>
-          </div>
-        </div>
-
-        <div class="category">
-          <div class="category-icon">🎮</div>
-          <div>
-            <h3 data-i18n="games">Games</h3>
-            <p data-i18n="gamesDescription">Digital games and gaming content</p>
-          </div>
-        </div>
-
-        <div class="category">
-          <div class="category-icon">📚</div>
-          <div>
-            <h3 data-i18n="ebooks">Books & Ebooks</h3>
-            <p data-i18n="ebooksDescription">Books and digital publications</p>
-          </div>
-        </div>
-
-        <div class="category">
-          <div class="category-icon">🎓</div>
-          <div>
-            <h3 data-i18n="courses">Training & Courses</h3>
-            <p data-i18n="coursesDescription">Learn through digital courses</p>
-          </div>
-        </div>
-
-        <div class="category">
-          <div class="category-icon">🎬</div>
-          <div>
-            <h3 data-i18n="videos">Videos & Media</h3>
-            <p data-i18n="videosDescription">Video content and media files</p>
-          </div>
-        </div>
-
-        <div class="category">
-          <div class="category-icon">🗂️</div>
-          <div>
-            <h3 data-i18n="assets">Digital Resources</h3>
-            <p data-i18n="assetsDescription">Archives, templates and creative files</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="products-section" id="products">
-      <div class="section-heading">
-        <div>
-          <h2 data-i18n="productsTitle">Featured products</h2>
-          <p data-i18n="productsDescription">Explore the latest products available in our store.</p>
-        </div>
-
-        <input
-          type="search"
-          class="search"
-          id="searchInput"
-          placeholder="Search products..."
-          data-i18n-placeholder="searchPlaceholder"
-          aria-label="Search products"
-        >
-      </div>
-
-      <div class="products" id="productsGrid">
-        <div class="empty-state">
-          <div class="empty-icon">✦</div>
-          <h3 data-i18n="loading">Loading products...</h3>
-          <p data-i18n="loadingDescription">Please wait while we load the catalogue.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="benefits" id="about">
-      <div class="benefit">
-        <div class="benefit-icon">🔒</div>
-        <h3 data-i18n="benefit1Title">Secure shopping</h3>
-        <p data-i18n="benefit1Description">
-          Payments are verified before access to purchased files is authorized.
-        </p>
-      </div>
-
-      <div class="benefit">
-        <div class="benefit-icon">⚡</div>
-        <h3 data-i18n="benefit2Title">Easy digital delivery</h3>
-        <p data-i18n="benefit2Description">
-          Access your download after your payment has been confirmed.
-        </p>
-      </div>
-
-      <div class="benefit">
-        <div class="benefit-icon">🌍</div>
-        <h3 data-i18n="benefit3Title">Multiple payment options</h3>
-        <p data-i18n="benefit3Description">
-          Payment options will depend on your country and supported providers.
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-main">
-        <div>
-          <a class="logo" href="#">VEN<span>DORA</span></a>
-          <p class="footer-description" data-i18n="footerDescription">
-            Your digital destination for software, games, books, courses and more.
-          </p>
-        </div>
-
-        <div class="footer-links">
-          <a href="#categories" data-i18n="navCategories">Categories</a>
-          <a href="#products" data-i18n="navProducts">Products</a>
-          <a href="#about" data-i18n="navAbout">Why VENDORA</a>
-        </div>
-      </div>
-
-      <div class="copyright">
-        © <span id="year"></span> VENDORA. <span data-i18n="copyright">All rights reserved.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Supabase public client.
-       Only use the public anon/publishable key here.
-       NEVER put the service_role key in frontend code. -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script>
-    const SUPABASE_URL = "https://qpsjyrnhphutezejfoax.supabase.co";
-
-    // Add your Supabase anon/publishable key here.
-    // Never use your service_role secret key in this file.
-    const SUPABASE_ANON_KEY = "sb_publishable_DsHDDgGo4QZbe1B6fb5BEw_d6fWb21b";
-
     const translations = {
       en: {
-        announcement: "Discover digital products. Simple shopping, secure delivery.",
-        navCategories: "Categories",
-        navProducts: "Products",
-        navAbout: "Why VENDORA",
-        eyebrow: "YOUR DIGITAL DESTINATION",
-        heroTitle: "Discover your",
-        heroHighlight: "Digital World.",
-        heroDescription: "Explore software, games, ebooks, video courses and digital resources. Find what you need, pay securely and download with ease.",
-        heroButton: "Explore the collection",
-        trust1: "Secure payment verification",
-        trust2: "Digital delivery",
-        trust3: "No customer account required",
-        categoriesTitle: "Explore categories",
-        categoriesDescription: "Discover the digital content you're looking for.",
-        software: "Software",
-        softwareDescription: "Applications and digital tools",
-        games: "Games",
-        gamesDescription: "Digital games and gaming content",
-        ebooks: "Books & Ebooks",
-        ebooksDescription: "Books and digital publications",
-        courses: "Training & Courses",
-        coursesDescription: "Learn through digital courses",
-        videos: "Videos & Media",
-        videosDescription: "Video content and media files",
-        assets: "Digital Resources",
-        assetsDescription: "Archives, templates and creative files",
-        productsTitle: "Featured products",
-        productsDescription: "Explore the latest products available in our store.",
-        searchPlaceholder: "Search products...",
-        loading: "Loading products...",
-        loadingDescription: "Please wait while we load the catalogue.",
-        emptyTitle: "Our catalogue is being prepared",
-        emptyDescription: "New digital products will appear here as soon as they are published.",
-        noResults: "No products found",
-        noResultsDescription: "Try another search term.",
-        viewProduct: "View product",
-        digitalProduct: "Digital product",
-        benefit1Title: "Secure shopping",
-        benefit1Description: "Payments are verified before access to purchased files is authorized.",
-        benefit2Title: "Easy digital delivery",
-        benefit2Description: "Access your download after your payment has been confirmed.",
-        benefit3Title: "Multiple payment options",
-        benefit3Description: "Payment options will depend on your country and supported providers.",
-        footerDescription: "Your digital destination for software, games, books, courses and more.",
-        copyright: "All rights reserved.",
-        connectionError: "The catalogue is temporarily unavailable. Please try again later."
+        nav_featured: "Featured",
+        nav_categories: "Categories",
+        nav_software: "Software",
+        nav_games: "Games",
+        nav_videos: "Video & Assets",
+        nav_admin: "Owner Console",
+        hero_badge: "Direct-from-creator · No account required",
+        hero_title: "Curated software, games, and digital craft — ready to download.",
+        hero_subtitle: "Every release on VENDORA is built, verified, and delivered directly by our studio. Pay once as a guest and get instant, DRM-free access to installers, archives, and source files.",
+        hero_cta: "Explore Catalog",
+        stat_releases: "Verified releases",
+        stat_signup: "Account friction",
+        stat_bilingual: "Global support",
+        hero_card_btn: "Inspect →",
+        cat_heading: "Browse by format & category",
+        cat_sub: "Filter the catalog by software, playable builds, video courses, or compressed asset archives.",
+        cat_all: "Show all releases",
+        cat_software: "Software & Plugins",
+        cat_software_sub: "macOS, Windows & Linux installers",
+        cat_games: "Indie Games & Builds",
+        cat_games_sub: "DRM-free ZIP & RAR packages",
+        cat_video: "4K Video & Courses",
+        cat_video_sub: "MP4 masterclasses & project folders",
+        cat_ui: "UI Kits & Code",
+        cat_ui_sub: "Figma, Tailwind & React folders",
+        cat_archives: "ZIP & RAR Bundles",
+        cat_archives_sub: "Multi-file studio collections",
+        cat_audio: "Audio & DSP",
+        cat_audio_sub: "VST3 instruments & WAV stems",
+        feat_heading: "Featured releases",
+        feat_sub: "Instant encrypted download links delivered immediately after guest checkout.",
+        prod1_desc: "Cross-platform DSP synthesis toolkit with VST3/AU binaries, presets folder, and full C++ source archive.",
+        prod2_desc: "Atmospheric sci-fi exploration game with DRM-free executables, lossless soundtrack folder, and 4K artbook.",
+        prod3_desc: "14 chapters in 4K MP4 with bilingual EN/FR subtitles and complete Blender & GLSL project folders.",
+        prod4_desc: "320+ dark-mode interface components, Figma variable tokens, and production Tailwind CSS templates.",
+        btn_view: "View Product",
+        footer_note: "Single-owner digital marketplace. Instant guest checkout with encrypted delivery.",
+        footer_licensing: "Licensing"
       },
       fr: {
-        announcement: "Découvrez des produits numériques. Achetez simplement et téléchargez en sécurité.",
-        navCategories: "Catégories",
-        navProducts: "Produits",
-        navAbout: "Pourquoi VENDORA",
-        eyebrow: "VOTRE DESTINATION NUMÉRIQUE",
-        heroTitle: "Découvrez votre",
-        heroHighlight: "univers numérique.",
-        heroDescription: "Explorez logiciels, jeux, ebooks, formations vidéo et ressources numériques. Trouvez ce qu'il vous faut, payez en sécurité et téléchargez facilement.",
-        heroButton: "Explorer la boutique",
-        trust1: "Vérification sécurisée des paiements",
-        trust2: "Livraison numérique",
-        trust3: "Aucun compte client obligatoire",
-        categoriesTitle: "Explorer les catégories",
-        categoriesDescription: "Découvrez les contenus numériques que vous recherchez.",
-        software: "Logiciels",
-        softwareDescription: "Applications et outils numériques",
-        games: "Jeux",
-        gamesDescription: "Jeux numériques et contenus gaming",
-        ebooks: "Livres et ebooks",
-        ebooksDescription: "Livres et publications numériques",
-        courses: "Formations et cours",
-        coursesDescription: "Apprenez grâce aux formations numériques",
-        videos: "Vidéos et médias",
-        videosDescription: "Contenus vidéo et fichiers multimédias",
-        assets: "Ressources numériques",
-        assetsDescription: "Archives, modèles et fichiers créatifs",
-        productsTitle: "Produits à découvrir",
-        productsDescription: "Découvrez les derniers produits disponibles dans notre boutique.",
-        searchPlaceholder: "Rechercher un produit...",
-        loading: "Chargement des produits...",
-        loadingDescription: "Veuillez patienter pendant le chargement du catalogue.",
-        emptyTitle: "Notre catalogue se prépare",
-        emptyDescription: "Les nouveaux produits numériques apparaîtront ici dès leur publication.",
-        noResults: "Aucun produit trouvé",
-        noResultsDescription: "Essayez un autre terme de recherche.",
-        viewProduct: "Voir le produit",
-        digitalProduct: "Produit numérique",
-        benefit1Title: "Achats sécurisés",
-        benefit1Description: "Les paiements sont vérifiés avant d'autoriser l'accès aux fichiers achetés.",
-        benefit2Title: "Livraison numérique simple",
-        benefit2Description: "Accédez à votre téléchargement après confirmation de votre paiement.",
-        benefit3Title: "Plusieurs moyens de paiement",
-        benefit3Description: "Les moyens de paiement dépendront de votre pays et des prestataires disponibles.",
-        footerDescription: "Votre destination numérique pour les logiciels, jeux, livres, formations et bien plus.",
-        copyright: "Tous droits réservés.",
-        connectionError: "Le catalogue est temporairement indisponible. Réessayez plus tard."
+        nav_featured: "Sélection",
+        nav_categories: "Catégories",
+        nav_software: "Logiciels",
+        nav_games: "Jeux",
+        nav_videos: "Vidéos & Assets",
+        nav_admin: "Console Propriétaire",
+        hero_badge: "Direct créateur · Aucun compte requis",
+        hero_title: "Logiciels, jeux et créations numériques — prêts à télécharger.",
+        hero_subtitle: "Chaque produit sur VENDORA est conçu, vérifié et livré directement par notre studio. Payez en invité et accédez instantanément à vos fichiers sans DRM.",
+        hero_cta: "Explorer le catalogue",
+        stat_releases: "Produits vérifiés",
+        stat_signup: "Inscription requise",
+        stat_bilingual: "Support bilingue",
+        hero_card_btn: "Voir →",
+        cat_heading: "Parcourir par format et catégorie",
+        cat_sub: "Filtrez le catalogue par logiciels, jeux indépendants, formations vidéo ou archives compressées.",
+        cat_all: "Tout afficher",
+        cat_software: "Logiciels & Plugins",
+        cat_software_sub: "Installateurs macOS, Windows & Linux",
+        cat_games: "Jeux Indépendants",
+        cat_games_sub: "Paquets ZIP & RAR sans DRM",
+        cat_video: "Vidéos 4K & Formations",
+        cat_video_sub: "Cours MP4 et dossiers de projet",
+        cat_ui: "Kits UI & Code",
+        cat_ui_sub: "Dossiers Figma, Tailwind & React",
+        cat_archives: "Packs ZIP & RAR",
+        cat_archives_sub: "Collections multi-fichiers",
+        cat_audio: "Audio & DSP",
+        cat_audio_sub: "Instruments VST3 & pistes WAV",
+        feat_heading: "Produits en vedette",
+        feat_sub: "Liens de téléchargement chiffrés envoyés immédiatement après paiement invité.",
+        prod1_desc: "Suite de synthèse DSP multiplateforme avec binaires VST3/AU, presets et code source C++ complet.",
+        prod2_desc: "Jeu d'exploration sci-fi atmosphérique sans DRM, bande-son lossless et artbook 4K inclus.",
+        prod3_desc: "14 chapitres en 4K MP4 avec sous-titres FR/EN et dossiers complets Blender & GLSL.",
+        prod4_desc: "Plus de 320 composants dark-mode, tokens Figma et modèles Tailwind CSS prêts pour la production.",
+        btn_view: "Voir le produit",
+        footer_note: "Boutique numérique propriétaire unique. Paiement invité instantané et livraison chiffrée.",
+        footer_licensing: "Licences"
       }
     };
 
-    let currentLanguage = "en";
-    let allProducts = [];
-
-    const grid = document.getElementById("productsGrid");
-    const searchInput = document.getElementById("searchInput");
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function t(key) {
-      return translations[currentLanguage][key] || key;
-    }
-
-    function setLanguage(language) {
-      currentLanguage = language;
-      document.documentElement.lang = language;
-
-      document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        element.textContent = t(key);
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('vendora_lang', lang); } catch(e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
       });
+      const searchInput = document.getElementById('catalog-search');
+      if (searchInput) {
+        searchInput.placeholder = lang === 'fr'
+          ? "Rechercher logiciels, jeux, archives ZIP, vidéos..."
+          : "Search software, games, ZIP archives, video...";
+      }
+      if (window.VND_UI) window.VND_UI.render();
+      const btnEn = document.getElementById('lang-en');
+      const btnFr = document.getElementById('lang-fr');
+      if (lang === 'en') {
+        btnEn.className = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container transition-colors duration-state-change";
+        btnFr.className = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change";
+      } else {
+        btnFr.className = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container transition-colors duration-state-change";
+        btnEn.className = "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change";
+      }
+    }
 
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        element.placeholder = t(element.dataset.i18nPlaceholder);
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('vendora_lang'); } catch(e) {}
+      const initial = (saved === 'fr' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en');
+      setLang(initial);
+    })();
+
+    let activeCategory = 'all';
+    function filterByCategory(cat) {
+      activeCategory = cat;
+      filterProducts();
+      document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterProducts() {
+      const q = (document.getElementById('catalog-search').value || '').toLowerCase();
+      const cards = document.querySelectorAll('.product-card');
+      let count = 0;
+      cards.forEach(card => {
+        const cats = card.getAttribute('data-category') || '';
+        const title = card.getAttribute('data-title') || '';
+        const matchesCat = activeCategory === 'all' || cats.includes(activeCategory);
+        const matchesSearch = !q || title.includes(q) || cats.includes(q);
+        if (matchesCat && matchesSearch) {
+          card.classList.remove('hidden');
+          count++;
+        } else {
+          card.classList.add('hidden');
+        }
       });
-
-      renderProducts(searchInput.value);
+      if (window.VND_UI) window.VND_UI.setCount(count);
     }
-
-    document.getElementById("languageSelect").addEventListener("change", event => {
-      setLanguage(event.target.value);
-    });
-
-    function formatPrice(amount, currency) {
-      if (amount === null || amount === undefined) return "";
-
-      try {
-        return new Intl.NumberFormat(
-          currentLanguage === "fr" ? "fr-FR" : "en-US",
-          { style: "currency", currency: currency || "USD" }
-        ).format(Number(amount));
-      } catch {
-        return `${amount} ${currency || ""}`;
-      }
-    }
-
-    function renderProducts(search = "") {
-      const term = search.trim().toLowerCase();
-
-      const filtered = allProducts.filter(product => {
-        const searchable = [
-          product.title,
-          product.short_description,
-          product.description
-        ].filter(Boolean).join(" ").toLowerCase();
-
-        return searchable.includes(term);
-      });
-
-      if (!filtered.length) {
-        const hasSearch = term.length > 0;
-
-        grid.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">${hasSearch ? "⌕" : "✦"}</div>
-            <h3>${hasSearch ? t("noResults") : t("emptyTitle")}</h3>
-            <p>${hasSearch ? t("noResultsDescription") : t("emptyDescription")}</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(product => {
-        const price = product.sale_price ?? product.regular_price;
-        const image = product.image_url
-          ? `<img src="${escapeHTML(product.image_url)}" alt="${escapeHTML(product.title)}" loading="lazy">`
-          : `<span>✦</span>`;
-
-        return `
-          <article class="product-card">
-            <div class="product-image">${image}</div>
-            <div class="product-info">
-              <span class="product-label">${t("digitalProduct")}</span>
-              <h3>${escapeHTML(product.title)}</h3>
-              <p class="product-description">
-                ${escapeHTML(product.short_description || "")}
-              </p>
-              <div class="product-bottom">
-                <span class="product-price">${formatPrice(price, product.currency)}</span>
-                <a class="product-link" href="product.html?slug=${encodeURIComponent(product.slug)}">
-                  ${t("viewProduct")} →
-                </a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[character]);
-    }
-
-    searchInput.addEventListener("input", event => {
-      renderProducts(event.target.value);
-    });
-
-    async function loadProducts() {
-      if (
-        !window.supabase ||
-        SUPABASE_ANON_KEY === "sb_publishable_DsHDDgGo4QZbe1B6fb5BEw_d6fWb21b"
-      ) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">✦</div>
-            <h3>${t("emptyTitle")}</h3>
-            <p>${t("emptyDescription")}</p>
-          </div>
-        `;
-        return;
-      }
-
-      try {
-        const client = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_ANON_KEY
-        );
-
-        const { data, error } = await client
-          .from("products")
-          .select("id,title,slug,short_description,description,image_url,regular_price,sale_price,currency,is_featured,created_at")
-          .eq("is_published", true)
-          .order("created_at", { ascending: false });
-
-        if (error) throw error;
-
-        allProducts = data || [];
-        renderProducts(searchInput.value);
-
-      } catch (error) {
-        console.error("VENDORA catalogue error:", error);
-
-        grid.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">!</div>
-            <h3>${t("connectionError")}</h3>
-            <p>${t("emptyDescription")}</p>
-          </div>
-        `;
-      }
-    }
-
-    setLanguage("en");
-    loadProducts();
   </script>
 
-</body>
-</html>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/vendora-api.js"></script>
+  <script>
+    (function () {
+      const V = window.VND;
+      let products = [], status = 'loading';
+      const T = {
+        en: { loading: 'Loading catalog…', empty: 'No products are published yet. Please check back soon.', error: 'The catalog is unavailable right now. Please try again later.',
+              shown: n => n + ' release' + (n === 1 ? '' : 's') + ' shown', flagship: 'Flagship Release', soon: 'New releases coming soon', checkout: 'Instant Guest Checkout', none: 'No match for this filter.' },
+        fr: { loading: 'Chargement du catalogue…', empty: "Aucun produit n'est encore publié. Revenez bientôt.", error: 'Le catalogue est indisponible pour le moment. Réessayez plus tard.',
+              shown: n => n + ' produit' + (n === 1 ? '' : 's') + ' affiché' + (n === 1 ? '' : 's'), flagship: 'Produit phare', soon: 'Nouveautés bientôt disponibles', checkout: 'Paiement invité instantané', none: 'Aucun résultat pour ce filtre.' }
+      };
+      const t = () => T[V.lang()];
+      const $ = id => document.getElementById(id);
+
+      function card(p) {
+        const e = V.esc, cat = p.category || '';
+        const label = [V.catLabel(cat), V.ext(p.file_name)].filter(Boolean).join(' · ').toUpperCase();
+        const img = V.imageUrl(p.image_url);
+        const desc = p.short_description || p.description || '';
+        const sale = p.sale_price != null;
+        return `<article data-category="${e(cat)}" data-title="${e((p.title + ' ' + desc).toLowerCase())}" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card flex flex-col justify-between overflow-hidden rounded-lg bg-surface-container border border-outline-variant/60 hover:border-primary/50 transition-colors duration-state-change h-full">
+            <div>
+              <div class="aspect-video w-full bg-surface-container-low overflow-hidden">${img
+                ? `<img src="${e(img)}" alt="${e(p.title)}" loading="lazy" class="w-full h-full object-cover">`
+                : `<div class="w-full h-full flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">image</span></div>`}</div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    ${label ? `<span data-design-text-token="label-sm" class="inline-block font-label text-label-sm text-secondary mb-gutter-xs">${e(label)}</span>` : ''}
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">${e(p.title)}</h3>
+                  </div>
+                  <span class="text-right shrink-0">
+                    ${sale ? `<span class="block font-mono text-mono-sm text-outline line-through tabular-nums">${e(V.money(Number(p.regular_price), p.currency))}</span>` : ''}
+                    <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">${e(V.money(V.unitPrice(p), p.currency))}</span>
+                  </span>
+                </header>
+                ${desc ? `<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-3">${e(desc)}</p>` : ''}
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md border-t border-outline-variant/40">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">${e(V.size(p.file_size_bytes))}</span>
+              <a href="/product?p=${encodeURIComponent(p.slug)}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                <span data-i18n="btn_view" data-design-text-token="label-md">${e(V.lang() === 'fr' ? 'Voir le produit' : 'View Product')}</span>
+              </a>
+            </footer>
+          </article>`;
+      }
+
+      function render() {
+        const grid = $('products-grid');
+        $('stat-count').textContent = String(products.length);
+        // carte héros
+        const hero = products.find(p => p.is_featured) || products[0];
+        const link = $('hero-card-link');
+        if (hero) {
+          $('hero-card-title').textContent = t().flagship + ' · ' + hero.title;
+          $('hero-card-sub').textContent = [V.ext(hero.file_name), V.size(hero.file_size_bytes), t().checkout].filter(Boolean).join(' · ');
+          link.href = '/product?p=' + encodeURIComponent(hero.slug); link.classList.remove('hidden');
+        } else {
+          $('hero-card-title').textContent = t().soon; $('hero-card-sub').textContent = ''; link.classList.add('hidden');
+        }
+        // grille
+        if (status !== 'ok' || !products.length) {
+          const msg = status === 'loading' ? t().loading : status === 'error' ? t().error : t().empty;
+          grid.innerHTML = '<p id="catalog-state" class="md:col-span-2 font-body text-body-md text-on-surface-variant"></p>';
+          $('catalog-state').textContent = msg;
+          $('product-count').textContent = '';
+          return;
+        }
+        grid.innerHTML = products.map(card).join('');
+        if (typeof filterProducts === 'function') filterProducts();
+      }
+
+      window.VND_UI = {
+        render,
+        setCount(n) {
+          $('product-count').textContent = t().shown(n);
+          if (n === 0 && products.length && !$('no-match')) {
+            $('products-grid').insertAdjacentHTML('beforeend', '<p id="no-match" class="md:col-span-2 font-body text-body-md text-on-surface-variant"></p>');
+          }
+          const nm = $('no-match'); if (nm) { nm.textContent = n === 0 ? t().none : ''; if (n > 0) nm.remove(); }
+        }
+      };
+
+      render();
+      V.listProducts().then(r => { products = r.data; status = r.error ? 'error' : 'ok'; render(); });
+    })();
+  </script>
+
+</body></html>
