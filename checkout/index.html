@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Checkout — VENDORA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#ADC6FF',
+        'on-primary': '#002E6A',
+        'primary-container': '#2170E4',
+        'on-primary-container': '#FEFCFF',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB786',
+        'on-tertiary': '#502400',
+        'tertiary-container': '#964900',
+        'on-tertiary-container': '#FFEDE4',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#2A3040',
+        'on-surface-variant': '#C2C6D6',
+        'outline': '#8C909F',
+        'outline-variant': '#424754',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#151B2B',
+        'inverse-primary': '#005AC2',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Storefront Navigation (Contextual Task Flow Header) -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant/50">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="/product" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-i18n="back_product">Back to Product</span>
+        </a>
+
+        <a href="/" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hexagon</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">VENDORA</span>
+        </a>
+
+        <div class="inline-flex items-center p-1 rounded bg-surface-container border border-outline-variant/60" role="group" aria-label="Language selector">
+          <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container">EN</button>
+          <button type="button" id="lang-fr" onclick="setLang(&#39;fr&#39;)" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">FR</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+      <div class="mb-gutter-xl flex flex-col gap-gutter-xs">
+        <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-0.5 rounded-full bg-success-container/40 text-success font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+          <span data-i18n="guest_badge">VENDORA PAY · Instant Guest Checkout · No Account Required</span>
+        </div>
+        <h1 data-i18n="checkout_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Complete your purchase</h1>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Country, Currency, Payment Methods & Delivery Email -->
+        <form action="/checkout/success" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Step 1: Delivery Email -->
+          <section class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+            <h2 data-i18n="step1_title" class="font-title text-title-lg text-on-surface">1. Delivery Email</h2>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-i18n="email_label" class="font-label text-label-md text-on-surface">Where should we send your download link?</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none">mail</span>
+                <input type="email" required class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+              <span data-i18n="email_hint" class="font-body text-body-sm text-on-surface-variant">No registration needed. Your invoice and encrypted download token arrive immediately after verified provider confirmation.</span>
+            </label>
+          </section>
+
+          <!-- Step 2: Country & Currency -->
+          <section class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+            <h2 data-i18n="step2_title" class="font-title text-title-lg text-on-surface">2. Country &amp; Currency</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="country_label" class="font-label text-label-md text-on-surface">Billing Country</span>
+                <select id="checkout-country" onchange="updatePaymentOptions()" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="CI">Côte d&#39;Ivoire (CI)</option>
+                  <option value="SN">Senegal (SN)</option>
+                  <option value="CM" selected>Cameroon (CM)</option>
+                  <option value="KE">Kenya (KE)</option>
+                  <option value="NG">Nigeria (NG)</option>
+                  <option value="FR">France (FR)</option>
+                  <option value="US">United States (US)</option>
+                  <option value="CA">Canada (CA)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="currency_label" class="font-label text-label-md text-on-surface">Currency</span>
+                <select id="checkout-currency" onchange="updateCurrency()" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="XOF">XOF (FCFA)</option>
+                  <option value="XAF">XAF (FCFA)</option>
+                  <option value="KES">KES (KSh)</option>
+                  <option value="NGN">NGN (₦)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="CAD">CAD ($)</option>
+                </select>
+              </label>
+            </div>
+            <p id="country-notice" role="status" class="hidden p-gutter-md rounded bg-error-container/30 border border-error/40 font-body text-body-sm text-on-error-container"></p>
+          </section>
+
+          <!-- Step 3: VENDORA PAY Method (Dynamic by Admin Country/Provider Rules) -->
+          <section class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 data-i18n="step3_title" class="font-title text-title-lg text-on-surface">3. VENDORA PAY Method</h2>
+              <span id="provider-badge" class="font-mono text-mono-sm text-primary">Routed via CinetPay · Direct Merchant</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <!-- Bank Card (Visa / Mastercard) -->
+              <label id="card-option" class="cursor-pointer flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-primary/60">
+                <input type="radio" name="pay_method" value="card" checked onchange="togglePayFields(&#39;card&#39;)" class="text-primary focus:ring-primary">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">credit_card</span>
+                <div>
+                  <span data-i18n="pm_card" class="font-label text-label-md text-on-surface block">Bank Card</span>
+                  <span class="font-mono text-mono-sm text-outline">Visa · Mastercard</span>
+                </div>
+              </label>
+
+              <!-- Mobile Money (Shown only when enabled for selected country) -->
+              <label id="momo-option" class="cursor-pointer flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/60 hover:border-secondary/60">
+                <input type="radio" name="pay_method" value="momo" onchange="togglePayFields(&#39;momo&#39;)" class="text-secondary focus:ring-secondary">
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">smartphone</span>
+                <div>
+                  <span data-i18n="pm_momo" class="font-label text-label-md text-on-surface block">Mobile Money</span>
+                  <span id="momo-operators-label" class="font-mono text-mono-sm text-outline">MTN · Orange · Moov · Wave</span>
+                </div>
+              </label>
+
+              <!-- PayPal (Shown only when enabled for selected country & currency) -->
+              <label id="paypal-option" class="hidden cursor-pointer flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/60 hover:border-primary/60">
+                <input type="radio" name="pay_method" value="paypal" onchange="togglePayFields(&#39;paypal&#39;)" class="text-primary focus:ring-primary">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_balance_wallet</span>
+                <div>
+                  <span class="font-label text-label-md text-on-surface block">PayPal</span>
+                  <span class="font-mono text-mono-sm text-outline">PayPal Express · Direct Merchant</span>
+                </div>
+              </label>
+
+              <!-- Local Bank Transfer (Shown only when enabled for selected country) -->
+              <label id="bank-option" class="hidden cursor-pointer flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant/60 hover:border-primary/60">
+                <input type="radio" name="pay_method" value="bank" onchange="togglePayFields(&#39;bank&#39;)" class="text-primary focus:ring-primary">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_balance</span>
+                <div>
+                  <span data-i18n="pm_bank" class="font-label text-label-md text-on-surface block">Local Bank Transfer</span>
+                  <span id="bank-rail-label" class="font-mono text-mono-sm text-outline">SEPA / ACH / Instant Bank</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Card Fields -->
+            <div id="card-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+              <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span data-i18n="card_num" class="font-label text-label-md text-on-surface">Card Number</span>
+                <input type="text" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="card_exp" class="font-label text-label-md text-on-surface">Expiration</span>
+                <input type="text" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">CVC</span>
+                <input type="text" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <!-- Mobile Money Fields -->
+            <div id="momo-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="momo_operator" class="font-label text-label-md text-on-surface">Mobile Operator</span>
+                <select id="momo-operator-select" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option>MTN Mobile Money</option>
+                  <option>Orange Money</option>
+                  <option>Moov Money</option>
+                  <option>Wave</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-i18n="momo_phone" class="font-label text-label-md text-on-surface">Phone Number</span>
+                <input type="tel" placeholder="+225 07 00 00 00 00" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+            </div>
+
+            <!-- PayPal / Local Bank Instructions -->
+            <div id="alt-method-instructions" class="hidden p-gutter-md rounded bg-surface-container-low border border-outline-variant/50 flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">info</span>
+              <p id="alt-instruction-text" class="font-body text-body-sm text-on-surface-variant">
+                You will be redirected to complete authorization directly with the owner&#39;s verified merchant account.
+              </p>
+            </div>
+          </section>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md min-h-[48px] rounded bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+              <span id="pay-cta-text" data-i18n="pay_cta">Confirm &amp; Pay with VENDORA PAY — $79.00</span>
+            </button>
+            <a href="/checkout/failed" data-i18n="sim_fail" class="text-center font-label text-label-sm text-outline hover:text-on-surface">Simulate VENDORA PAY timeout / retry state →</a>
+          </div>
+        </form>
+
+        <!-- Right: Order Summary -->
+        <aside class="lg:col-span-5 p-gutter-lg rounded-xl bg-surface-container border border-outline-variant/60 flex flex-col gap-gutter-lg">
+          <h2 data-i18n="summary_title" class="font-title text-title-lg text-on-surface">Order Summary</h2>
+
+          <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline-variant/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBthVj0amUpXMdwFDg2NDW0eRQuani4mLpGjj61PT4UXdUIW4dE_alQUjNAQH2gQaHk9oZz2GrvHNF6ikxytFewBKsS7mbKu4ecB69wXGtN8jXA8lLLN3OZ7G6tcCSjqvH9senJxNRZgTXFhY-mwChak9UTVJl1XVQlrSavovtfJ8eqimsOLJZDF3SyfjSnpUXt-pnqjQ6SSbsKDn97YCZSRBCPjOUKdf8t2xPGpMFqRtx4w_M55VU2Hue4iPYA" alt="Kinetix Audio Engine v3" class="w-24 aspect-video object-cover rounded border border-outline-variant/60 shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-on-surface">Kinetix Audio Engine v3</p>
+              <p class="font-mono text-mono-sm text-outline">ZIP + RAR + Folder · 1.20 GB</p>
+              <p class="font-label text-label-sm text-secondary mt-1">VENDORA Direct Release</p>
+            </div>
+          </div>
+
+          <dl class="flex flex-col gap-gutter-sm font-body text-body-md">
+            <div class="flex justify-between">
+              <dt data-i18n="sum_subtotal" class="text-on-surface-variant">Subtotal</dt>
+              <dd id="sum-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">$79.00</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt data-i18n="sum_fee" class="text-on-surface-variant">Platform Fee</dt>
+              <dd class="font-mono text-mono-md text-success tabular-nums">$0.00</dd>
+            </div>
+            <div class="flex justify-between pt-gutter-sm border-t border-outline-variant/40">
+              <dt data-i18n="sum_total" class="font-title text-title-md text-on-surface">Total</dt>
+              <dd id="sum-total" class="font-mono text-mono-lg text-primary tabular-nums">$79.00</dd>
+            </div>
+          </dl>
+
+          <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant/40 flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">verified_user</span>
+            <p data-i18n="trust_note" class="font-body text-body-sm text-on-surface-variant">
+              VENDORA PAY routes funds directly to the store owner&#39;s merchant account. Instant encrypted download access unlocks only after verified server-side confirmation.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const rates = {
+      USD: '$79.00', EUR: '€74.00', XOF: '48 500 FCFA', XAF: '48 500 FCFA',
+      KES: 'KSh 10,200', NGN: '₦124,000', CAD: 'CA$108.00'
+    };
+
+    // Pays réellement servis par le prestataire actif (Fapshi). À confirmer dans le compte marchand.
+    const SUPPORTED_COUNTRIES = ['CM'];
+    const countryMatrix = {
+      CI: { provider: 'CinetPay', currencies: ['XOF'], momo: ['MTN Mobile Money', 'Orange Money', 'Moov Money', 'Wave'], card: true, paypal: false, bank: false },
+      SN: { provider: 'CinetPay', currencies: ['XOF'], momo: ['Orange Money', 'Wave', 'Moov Money'], card: true, paypal: false, bank: false },
+      CM: { provider: 'Fapshi', currencies: ['XAF'], momo: ['MTN Mobile Money', 'Orange Money'], card: false, paypal: false, bank: false },
+      KE: { provider: 'Flutterwave', currencies: ['KES', 'USD'], momo: ['M-Pesa', 'Airtel Money'], card: true, paypal: false, bank: false },
+      NG: { provider: 'Flutterwave', currencies: ['NGN', 'USD'], momo: [], card: true, paypal: false, bank: true },
+      FR: { provider: 'Stripe + PayPal', currencies: ['EUR', 'USD'], momo: [], card: true, paypal: true, bank: true },
+      US: { provider: 'Stripe + PayPal', currencies: ['USD'], momo: [], card: true, paypal: true, bank: true },
+      CA: { provider: 'Stripe + PayPal', currencies: ['CAD', 'USD'], momo: [], card: true, paypal: true, bank: false }
+    };
+
+    function updateCurrency() {
+      const c = document.getElementById('checkout-currency').value;
+      const val = rates[c] || '$79.00';
+      document.getElementById('sum-subtotal').textContent = val;
+      document.getElementById('sum-total').textContent = val;
+      const lang = document.documentElement.lang || 'en';
+      document.getElementById('pay-cta-text').textContent = (lang === 'fr' ? 'Confirmer et Payer avec VENDORA PAY — ' : 'Confirm & Pay with VENDORA PAY — ') + val;
+    }
+
+    function updatePaymentOptions() {
+      const country = document.getElementById('checkout-country').value;
+      const cfg = countryMatrix[country] || countryMatrix.US;
+      const curSel = document.getElementById('checkout-currency');
+      Array.from(curSel.options).forEach(opt => {
+        opt.hidden = !cfg.currencies.includes(opt.value);
+      });
+      if (!cfg.currencies.includes(curSel.value)) curSel.value = cfg.currencies[0];
+
+      document.getElementById('provider-badge').textContent = 'VENDORA PAY · ' + cfg.provider;
+
+      const momoOpt = document.getElementById('momo-option');
+      const paypalOpt = document.getElementById('paypal-option');
+      const bankOpt = document.getElementById('bank-option');
+
+      if (cfg.momo.length > 0) {
+        momoOpt.classList.remove('hidden');
+        document.getElementById('momo-operators-label').textContent = cfg.momo.map(m => m.replace(' Mobile Money', '')).join(' · ');
+        const opSel = document.getElementById('momo-operator-select');
+        opSel.innerHTML = cfg.momo.map(m => `<option>${m}</option>`).join('');
+      } else {
+        momoOpt.classList.add('hidden');
+      }
+
+      const cardOpt = document.getElementById('card-option');
+      cardOpt.classList.toggle('hidden', !cfg.card);
+      paypalOpt.classList.toggle('hidden', !cfg.paypal);
+      bankOpt.classList.toggle('hidden', !cfg.bank);
+
+      const first = cfg.card ? 'card' : (cfg.momo.length ? 'momo' : 'card');
+      document.querySelector('input[name="pay_method"][value="' + first + '"]').checked = true;
+      togglePayFields(first);
+      updateCurrency();
+
+      // Éligibilité : avertir AVANT tout paiement et bloquer le bouton si le pays n'est pas servi
+      const ok = SUPPORTED_COUNTRIES.includes(country);
+      const notice = document.getElementById('country-notice');
+      const payBtn = document.querySelector('form button[type="submit"]');
+      const fr = (document.documentElement.lang || 'en') === 'fr';
+      notice.textContent = ok ? '' : (fr
+        ? "Le paiement n'est pas encore disponible dans ce pays. Aucun montant ne sera débité."
+        : 'Payment is not available in this country yet. You will not be charged.');
+      notice.classList.toggle('hidden', ok);
+      payBtn.disabled = !ok;
+      payBtn.classList.toggle('opacity-50', !ok);
+      payBtn.classList.toggle('cursor-not-allowed', !ok);
+    }
+
+    function togglePayFields(mode) {
+      document.getElementById('card-fields').classList.toggle('hidden', mode !== 'card');
+      document.getElementById('momo-fields').classList.toggle('hidden', mode !== 'momo');
+      const alt = document.getElementById('alt-method-instructions');
+      const altTxt = document.getElementById('alt-instruction-text');
+      const lang = document.documentElement.lang || 'en';
+      if (mode === 'paypal') {
+        alt.classList.remove('hidden');
+        altTxt.textContent = lang === 'fr'
+          ? 'Redirection sécurisée vers PayPal Commerce du propriétaire. Le téléchargement se débloque dès la confirmation serveur.'
+          : 'Secure redirect to the store owner’s verified PayPal merchant checkout. Download unlocks upon server confirmation.';
+      } else if (mode === 'bank') {
+        alt.classList.remove('hidden');
+        altTxt.textContent = lang === 'fr'
+          ? 'Virement bancaire local (SEPA / ACH / NGN). Les instructions de référence sont générées via l’API du fournisseur.'
+          : 'Local bank transfer rail (SEPA / ACH / NGN). Instant payment reference generated via the connected provider API.';
+      } else {
+        alt.classList.add('hidden');
+      }
+    }
+
+    const i18n = {
+      en: {
+        back_product: "Back to Product", guest_badge: "VENDORA PAY · Instant Guest Checkout · No Account Required",
+        checkout_title: "Complete your purchase", step1_title: "1. Delivery Email",
+        email_label: "Where should we send your download link?",
+        email_hint: "No registration needed. Your invoice and encrypted download token arrive immediately after verified provider confirmation.",
+        step2_title: "2. Country & Currency", country_label: "Billing Country", currency_label: "Currency",
+        step3_title: "3. VENDORA PAY Method", pm_card: "Bank Card", pm_momo: "Mobile Money", pm_bank: "Local Bank Transfer",
+        card_num: "Card Number", card_exp: "Expiration", momo_operator: "Mobile Operator", momo_phone: "Phone Number",
+        sim_fail: "Simulate VENDORA PAY timeout / retry state →",
+        summary_title: "Order Summary", sum_subtotal: "Subtotal", sum_fee: "Platform Fee", sum_total: "Total",
+        trust_note: "VENDORA PAY routes funds directly to the store owner's merchant account. Instant encrypted download access unlocks only after verified server-side confirmation."
+      },
+      fr: {
+        back_product: "Retour au produit", guest_badge: "VENDORA PAY · Paiement invité instantané · Sans compte",
+        checkout_title: "Finaliser votre achat", step1_title: "1. E-mail de livraison",
+        email_label: "Où envoyer votre lien de téléchargement ?",
+        email_hint: "Aucune inscription requise. Votre facture et lien chiffré arrivent dès la confirmation serveur du fournisseur.",
+        step2_title: "2. Pays et Devise", country_label: "Pays de facturation", currency_label: "Devise",
+        step3_title: "3. Moyen de paiement VENDORA PAY", pm_card: "Carte bancaire", pm_momo: "Mobile Money", pm_bank: "Virement bancaire local",
+        card_num: "Numéro de carte", card_exp: "Expiration", momo_operator: "Opérateur mobile", momo_phone: "Numéro de téléphone",
+        sim_fail: "Simuler un délai expiré VENDORA PAY / réessai →",
+        summary_title: "Récapitulatif", sum_subtotal: "Sous-total", sum_fee: "Frais plateforme", sum_total: "Total",
+        trust_note: "VENDORA PAY achemine les fonds directement vers le compte marchand du propriétaire. Le téléchargement chiffré s'active uniquement après confirmation serveur."
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('vendora_lang', lang); } catch(e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k]) el.textContent = i18n[lang][k];
+      });
+      updateCurrency();
+      document.getElementById('lang-en').className = lang === 'en'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+      document.getElementById('lang-fr').className = lang === 'fr'
+        ? "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md bg-primary-container text-on-primary-container"
+        : "px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface";
+    }
+    (function initLang() {
+      let saved = null;
+      try { saved = localStorage.getItem('vendora_lang'); } catch(e) {}
+      const initial = (saved === 'fr' || saved === 'en') ? saved : (navigator.language && navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en');
+      setLang(initial);
+      updatePaymentOptions();
+    })();
+  </script>
+
+
+</body></html>
